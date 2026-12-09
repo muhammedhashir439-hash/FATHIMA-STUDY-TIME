@@ -1,0 +1,10 @@
+{
+  "name": "Grade 1 PT2 Timetable",
+  "short_name": "Grade 1 PT2",
+  "description": "Interactive Grade 1 PT2 study & Madrasa schedule in Fujairah (Dec 9, 2026 – Jan 3, 2027)",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffaf2",
+  "theme_color": "#ff7b54"
+}

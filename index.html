@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ff7b54" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Grade 1 PT2" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Grade 1 PT2 Timetable — Fujairah</title>
+  <style>
+    :root {
+      --bg: #fffaf2;
+      --card: #ffffff;
+      --ink: #23202a;
+      --muted: #666075;
+      --accent: #ff7b54;
+      --accent-soft: #fff0ea;
+      --study: #eef4ff;
+      --study-border: #adc6ff;
+      --hindi: #fff3d6;
+      --hindi-border: #ffd166;
+      --madrasa: #e8f8f2;
+      --madrasa-border: #7ad7b2;
+      --prayer: #f3ecff;
+      --prayer-border: #c5a8ff;
+      --play: #ffeef5;
+      --play-border: #ff9ec4;
+      --rest: #f2f4f7;
+      --rest-border: #cbd5e1;
+      --done-bg: #f4f6f5;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      padding-bottom: 44px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 250, 242, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #ece3d5;
+      padding: 14px 16px;
+    }
+
+    .top-bar {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    .sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    select, button {
+      font: inherit;
+      border-radius: 12px;
+      border: 1px solid #d8cfc2;
+      padding: 8px 12px;
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 780px;
+      margin: 16px auto 0;
+      padding: 0 16px;
+    }
+
+    .day-banner {
+      background: var(--card);
+      border: 1px solid #ece3d5;
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(35, 32, 42, 0.04);
+    }
+
+    .day-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+
+    .day-meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #b8421e;
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    progress {
+      flex: 1;
+      height: 10px;
+      accent-color: var(--accent);
+    }
+
+    .block-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .block {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px;
+      border-radius: var(--radius);
+      border: 1.5px solid #e2e8f0;
+      background: var(--card);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+
+    .block:active {
+      transform: scale(0.99);
+    }
+
+    .block.study { background: var(--study); border-color: var(--study-border); }
+    .block.hindi { background: var(--hindi); border-color: var(--hindi-border); }
+    .block.madrasa { background: var(--madrasa); border-color: var(--madrasa-border); }
+    .block.prayer { background: var(--prayer); border-color: var(--prayer-border); }
+    .block.play { background: var(--play); border-color: var(--play-border); }
+    .block.rest { background: var(--rest); border-color: var(--rest-border); }
+
+    .block.done {
+      background: var(--done-bg);
+      opacity: 0.68;
+    }
+
+    .block.done .block-title {
+      text-decoration: line-through;
+    }
+
+    .checkbox {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      border-radius: 9px;
+      border: 2px solid #475569;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .block.done .checkbox {
+      background: #16a34a;
+      border-color: #16a34a;
+      color: #fff;
+    }
+
+    .time {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 2px;
+    }
+
+    .block-title {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .block-note {
+      font-size: 0.88rem;
+      color: #3f3b4a;
+      margin-top: 3px;
+    }
+
+    .rules-box {
+      margin-top: 20px;
+      background: var(--card);
+      border: 1px solid #ece3d5;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .rules-box ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top-bar">
+      <div>
+        <h1>Grade 1 PT2 Timetable</h1>
+        <div class="sub">Fujairah · Dec 9, 2026 – Jan 3, 2027 (PT2 starts Jan 5)</div>
+      </div>
+      <div class="controls">
+        <button type="button" class="primary" id="todayBtn">Today</button>
+        <select id="daySelect" aria-label="Select date"></select>
+        <button type="button" id="resetDayBtn">Reset Day</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="day-banner" id="dayBanner"></section>
+    <section class="block-list" id="blockList"></section>
+    <section class="rules-box">
+      <strong>Built-In Rules:</strong>
+      <ul>
+        <li>Regular days: Wake at <strong>11:00 AM</strong>, ready by <strong>11:30 AM</strong> (Saturday keeps <strong>9:00 AM</strong> Madrasa class).</li>
+        <li>Daily <strong>30-minute Hindi Writing Practice</strong> on every study day.</li>
+        <li><strong>2 hours of daily Madrasa</strong>: <strong>30m Everyday Quran</strong> starting right when <strong>Maghrib</strong> prayer starts + 3-subject rotation across Fiqh, Duroos, Aqeedah, and Lisan (Tue/Thu/Sat classes + Sun 2h practice).</li>
+        <li>Fujairah actual prayer start times: <strong>+15m</strong> after Adaan for Dhuhr, Asr, and Isha; <strong>+5m</strong> after Adaan for Maghrib.</li>
+        <li>Dance &amp; Music breaks, external storybook reading, Malayalam as 2nd language, 2–3x portion coverage, compulsory <strong>ICT (Dec 9)</strong>, <strong>Arabic (Dec 10)</strong>, <strong>Islamic (Dec 11)</strong>, and full no-study rest on <strong>Dec 18</strong> and <strong>Jan 2</strong>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    // Daily Fujairah Adaan times (24h HH:MM) from Dec 9, 2026 to Jan 3, 2027:
+    // Actual start: Dhuhr +15m, Asr +15m, Maghrib +5m, Isha +15m.
+    const FUJAIRAH_DAYS = [
+      { date: "2026-12-09", label: "Wed, Dec 9", dhuhrA: "12:11", asrA: "15:06", maghribA: "17:29", ishaA: "18:48" },
+      { date: "2026-12-10", label: "Thu, Dec 10", dhuhrA: "12:12", asrA: "15:06", maghribA: "17:30", ishaA: "18:48" },
+      { date: "2026-12-11", label: "Fri, Dec 11", dhuhrA: "12:12", asrA: "15:06", maghribA: "17:30", ishaA: "18:48" },
+      { date: "2026-12-12", label: "Sat, Dec 12", dhuhrA: "12:13", asrA: "15:06", maghribA: "17:30", ishaA: "18:49" },
+      { date: "2026-12-13", label: "Sun, Dec 13", dhuhrA: "12:13", asrA: "15:07", maghribA: "17:30", ishaA: "18:49" },
+      { date: "2026-12-14", label: "Mon, Dec 14", dhuhrA: "12:14", asrA: "15:07", maghribA: "17:31", ishaA: "18:49" },
+      { date: "2026-12-15", label: "Tue, Dec 15", dhuhrA: "12:14", asrA: "15:07", maghribA: "17:31", ishaA: "18:50" },
+      { date: "2026-12-16", label: "Wed, Dec 16", dhuhrA: "12:15", asrA: "15:08", maghribA: "17:31", ishaA: "18:50" },
+      { date: "2026-12-17", label: "Thu, Dec 17", dhuhrA: "12:15", asrA: "15:08", maghribA: "17:32", ishaA: "18:51" },
+      { date: "2026-12-18", label: "Fri, Dec 18", dhuhrA: "12:16", asrA: "15:09", maghribA: "17:32", ishaA: "18:51" },
+      { date: "2026-12-19", label: "Sat, Dec 19", dhuhrA: "12:16", asrA: "15:09", maghribA: "17:33", ishaA: "18:52" },
+      { date: "2026-12-20", label: "Sun, Dec 20", dhuhrA: "12:16", asrA: "15:10", maghribA: "17:33", ishaA: "18:52" },
+      { date: "2026-12-21", label: "Mon, Dec 21", dhuhrA: "12:17", asrA: "15:10", maghribA: "17:34", ishaA: "18:52" },
+      { date: "2026-12-22", label: "Tue, Dec 22", dhuhrA: "12:17", asrA: "15:11", maghribA: "17:34", ishaA: "18:53" },
+      { date: "2026-12-23", label: "Wed, Dec 23", dhuhrA: "12:18", asrA: "15:11", maghribA: "17:35", ishaA: "18:54" },
+      { date: "2026-12-24", label: "Thu, Dec 24", dhuhrA: "12:18", asrA: "15:12", maghribA: "17:35", ishaA: "18:54" },
+      { date: "2026-12-25", label: "Fri, Dec 25", dhuhrA: "12:19", asrA: "15:12", maghribA: "17:36", ishaA: "18:55" },
+      { date: "2026-12-26", label: "Sat, Dec 26", dhuhrA: "12:19", asrA: "15:13", maghribA: "17:36", ishaA: "18:55" },
+      { date: "2026-12-27", label: "Sun, Dec 27", dhuhrA: "12:20", asrA: "15:13", maghribA: "17:37", ishaA: "18:56" },
+      { date: "2026-12-28", label: "Mon, Dec 28", dhuhrA: "12:20", asrA: "15:14", maghribA: "17:38", ishaA: "18:56" },
+      { date: "2026-12-29", label: "Tue, Dec 29", dhuhrA: "12:21", asrA: "15:15", maghribA: "17:38", ishaA: "18:57" },
+      { date: "2026-12-30", label: "Wed, Dec 30", dhuhrA: "12:21", asrA: "15:15", maghribA: "17:39", ishaA: "18:57" },
+      { date: "2026-12-31", label: "Thu, Dec 31", dhuhrA: "12:22", asrA: "15:16", maghribA: "17:39", ishaA: "18:58" },
+      { date: "2027-01-01", label: "Fri, Jan 1",  dhuhrA: "12:20", asrA: "15:17", maghribA: "17:39", ishaA: "18:58" },
+      { date: "2027-01-02", label: "Sat, Jan 2",  dhuhrA: "12:21", asrA: "15:18", maghribA: "17:40", ishaA: "18:59" },
+      { date: "2027-01-03", label: "Sun, Jan 3",  dhuhrA: "12:21", asrA: "15:18", maghribA: "17:41", ishaA: "18:59" }
+    ];
+
+    const ROTATION = [
+      "Fiqh, Duroos & Aqeedah",
+      "Duroos, Aqeedah & Lisan",
+      "Aqeedah, Lisan & Fiqh",
+      "Lisan, Fiqh & Duroos"
+    ];
+
+    const COMPULSORY_FOCUS = {
+      "2026-12-09": "Compulsory ICT",
+      "2026-12-10": "Compulsory Arabic",
+      "2026-12-11": "Compulsory Islamic"
+    };
+
+    function toMins(hhmm) {
+      const [h, m] = hhmm.split(":").map(Number);
+      return h * 60 + m;
+    }
+
+    function addMins(hhmm, mins) {
+      const total = ((toMins(hhmm) + mins) % 1440 + 1440) % 1440;
+      const nh = Math.floor(total / 60);
+      const nm = total % 60;
+      return `${String(nh).padStart(2, "0")}:${String(nm).padStart(2, "0")}`;
+    }
+
+    function fmt12(hhmm) {
+      const [h, m] = hhmm.split(":").map(Number);
+      const suffix = h >= 12 ? "PM" : "AM";
+      const h12 = h % 12 === 0 ? 12 : h % 12;
+      return `${h12}:${String(m).padStart(2, "0")} ${suffix}`;
+    }
+
+    function fmtRange(startHHMM, endHHMM) {
+      return `${fmt12(startHHMM)} – ${fmt12(endHHMM)}`;
+    }
+
+    function buildSchedule() {
+      return FUJAIRAH_DAYS.map((day, idx) => {
+        const dt = new Date(`${day.date}T00:00:00`);
+        const dow = dt.getDay(); // 0=Sun .. 6=Sat
+        const iso = day.date;
+
+        // Actual prayer start times: +15m after Adaan for Dhuhr/Asr/Isha, +5m after Adaan for Maghrib
+        const dhuhrStart = addMins(day.dhuhrA, 15);
+        const asrStart = addMins(day.asrA, 15);
+        const maghribStart = addMins(day.maghribA, 5);
+        const ishaStart = addMins(day.ishaA, 15);
+
+        // 30 minutes of Everyday Quran starts right when Maghrib prayer starts
+        const quranStart = maghribStart;
+        const quranEnd = addMins(quranStart, 30);
+
+        const rot = ROTATION[idx % ROTATION.length];
+        const passLabel = idx < 9 ? "Pass 1 (Foundation)" : idx < 18 ? "Pass 2 (Deep Practice)" : "Pass 3 (PT2 Final Run)";
+        const isRestDay = iso === "2026-12-18" || iso === "2027-01-02";
+        const compulsory = COMPULSORY_FOCUS[iso] ? `${COMPULSORY_FOCUS[iso]} · ` : "";
+
+        const blocks = [];
+
+        if (isRestDay) {
+          blocks.push(
+            { id: `${iso}-wake`, type: "rest", time: fmtRange("11:00", "11:30"), title: "Wake Up (11:00 AM) & Ready by 11:30 AM", note: "No-study rest day — slow morning and easy start." },
+            { id: `${iso}-dance1`, type: "play", time: fmtRange("11:30", "12:15"), title: "Dance & Music Break (45m)", note: "Fun songs, dancing, and stretching — zero PT2 study today." },
+            { id: `${iso}-story1`, type: "play", time: fmtRange("12:15", dhuhrStart), title: "External Storybook Reading", note: "Relaxing story time before Dhuhr." },
+            { id: `${iso}-dhuhr`, type: "prayer", time: fmtRange(dhuhrStart, addMins(dhuhrStart, 20)), title: "Dhuhr Prayer", note: `Prayer starts 15m after Adaan (${fmt12(day.dhuhrA)}) + 20m buffer.` },
+            { id: `${iso}-madrasa-rest`, type: "madrasa", time: fmtRange("13:15", "14:45"), title: `Madrasa Rotation (1.5h): ${rot}`, note: "3-subject rotation on rest day + 30m Quran after Maghrib = 2h daily Madrasa." },
+            { id: `${iso}-play2`, type: "play", time: fmtRange("14:45", asrStart), title: "Dance & Music + Storybook Break", note: "Playful afternoon rest-day break." },
+            { id: `${iso}-asr`, type: "prayer", time: fmtRange(asrStart, addMins(asrStart, 20)), title: "Asr Prayer", note: `Prayer starts 15m after Adaan (${fmt12(day.asrA)}) + 20m buffer.` },
+            { id: `${iso}-story2`, type: "play", time: fmtRange(addMins(asrStart, 25), maghribStart), title: "Evening Story & Free Play", note: "Calm rest-day wind-down before Maghrib." },
+            { id: `${iso}-maghrib`, type: "prayer", time: fmtRange(maghribStart, addMins(maghribStart, 20)), title: "Maghrib Prayer", note: `Prayer starts 5m after Adaan (${fmt12(day.maghribA)}) + 20m buffer.` },
+            { id: `${iso}-quran`, type: "madrasa", time: fmtRange(quranStart, quranEnd), title: "Everyday Quran (30m — Right After Maghrib Start)", note: "Starts at Maghrib start time; completes 2h daily Madrasa." },
+            { id: `${iso}-isha`, type: "prayer", time: fmtRange(ishaStart, addMins(ishaStart, 20)), title: "Isha Prayer", note: `Prayer starts 15m after Adaan (${fmt12(day.ishaA)}) + 20m buffer.` }
+          );
+
+          return {
+            iso,
+            label: day.label,
+            passLabel,
+            isRestDay,
+            tags: ["No-Study Rest Day", "2h Madrasa", "30m Quran Post-Maghrib"],
+            blocks
+          };
+        }
+
+        if (dow === 6) {
+          // Saturday keeps the 9:00 AM Madrasa class intact
+          blocks.push(
+            { id: `${iso}-sat-madrasa`, type: "madrasa", time: fmtRange("09:00", "10:30"), title: `Saturday Madrasa Class (1.5h): ${rot}`, note: "Saturday 9:00 AM Madrasa class + 30m Quran after Maghrib = 2h daily Madrasa." },
+            { id: `${iso}-sat-ready`, type: "rest", time: fmtRange("10:30", "11:30"), title: "Snack, Music & Get Ready", note: "Freshen up and reset after morning Madrasa." }
+          );
+        } else {
+          blocks.push(
+            { id: `${iso}-wake`, type: "rest", time: fmtRange("11:00", "11:30"), title: "Wake Up (11:00 AM) & Ready by 11:30 AM", note: "Morning routine, wash up, and breakfast." }
+          );
+        }
+
+        blocks.push(
+          { id: `${iso}-hindi`, type: "hindi", time: fmtRange("11:30", "12:00"), title: "Hindi Writing Practice (30m — Daily)", note: "Trace and write Hindi letters, matras, and neat Grade 1 words." },
+          { id: `${iso}-dance1`, type: "play", time: fmtRange("12:00", dhuhrStart), title: "Dance & Music Break", note: "Dance to songs, stretch, and get ready for Dhuhr." },
+          { id: `${iso}-dhuhr`, type: "prayer", time: fmtRange(dhuhrStart, addMins(dhuhrStart, 20)), title: "Dhuhr Prayer", note: `Prayer starts 15m after Adaan (${fmt12(day.dhuhrA)}) + 20m buffer.` },
+          { id: `${iso}-study1`, type: "study", time: fmtRange("12:45", "13:45"), title: `Playful PT2 Study (60m): ${compulsory}English, Math & Malayalam (2nd Lang)`, note: `${passLabel} — short bursts, games & oral practice.` },
+          { id: `${iso}-story1`, type: "play", time: fmtRange("13:45", "14:15"), title: "External Storybook Reading (30m)", note: "Read an illustrated storybook between study blocks." },
+          { id: `${iso}-study2`, type: "study", time: fmtRange("14:15", asrStart), title: `Playful PT2 Revision: EVS, Math & Malayalam`, note: `${passLabel} — fun recall & mini activities before Asr.` },
+          { id: `${iso}-asr`, type: "prayer", time: fmtRange(asrStart, addMins(asrStart, 20)), title: "Asr Prayer", note: `Prayer starts 15m after Adaan (${fmt12(day.asrA)}) + 20m buffer.` }
+        );
+
+        const madrasaEnd = addMins(maghribStart, -15);
+        const madrasaStart = addMins(madrasaEnd, -90); // 1.5h (90m) before the pre-Maghrib Dance & Music break
+
+        if (dow === 2 || dow === 4) {
+          blocks.push({
+            id: `${iso}-madrasa-cls`,
+            type: "madrasa",
+            time: fmtRange(madrasaStart, madrasaEnd),
+            title: `Madrasa Class (1.5h): ${rot}`,
+            note: "Tue/Thu Madrasa class + 30m Quran after Maghrib = 2h daily Madrasa."
+          });
+        } else if (dow === 0) {
+          blocks.push({
+            id: `${iso}-sun-madrasa`,
+            type: "madrasa",
+            time: fmtRange(madrasaStart, madrasaEnd),
+            title: `Sunday Madrasa Practice (1.5h): ${rot}`,
+            note: "Sunday 2-hour Madrasa commitment (1.5h rotation + 30m Quran after Maghrib)."
+          });
+        } else {
+          blocks.push({
+            id: `${iso}-madrasa-rot`,
+            type: "madrasa",
+            time: fmtRange(madrasaStart, madrasaEnd),
+            title: `Daily Madrasa Rotation (1.5h): ${rot}`,
+            note: "3-subject rotation + 30m Quran after Maghrib = 2h daily Madrasa."
+          });
+        }
+
+        blocks.push(
+          { id: `${iso}-dance2`, type: "play", time: fmtRange(madrasaEnd, maghribStart), title: "Dance & Music Break (15m)", note: "Fun movement & song break right before Maghrib." },
+          { id: `${iso}-maghrib`, type: "prayer", time: fmtRange(maghribStart, addMins(maghribStart, 20)), title: "Maghrib Prayer", note: `Prayer starts 5m after Adaan (${fmt12(day.maghribA)}) + 20m buffer.` },
+          { id: `${iso}-quran`, type: "madrasa", time: fmtRange(quranStart, quranEnd), title: "Everyday Quran (30m — Right After Maghrib Start)", note: "Starts at Maghrib start time; completes 2h daily Madrasa." },
+          { id: `${iso}-isha`, type: "prayer", time: fmtRange(ishaStart, addMins(ishaStart, 20)), title: "Isha Prayer", note: `Prayer starts 15m after Adaan (${fmt12(day.ishaA)}) + 20m buffer.` },
+          { id: `${iso}-story2`, type: "play", time: fmtRange(addMins(ishaStart, 25), addMins(ishaStart, 50)), title: "External Storybook Reading & Wind-Down (25m)", note: "Calm story reading before bed." }
+        );
+
+        const tags = [passLabel, "30m Hindi Writing", "2h Madrasa", "Malayalam 2nd Lang"];
+        if (COMPULSORY_FOCUS[iso]) tags.unshift(COMPULSORY_FOCUS[iso]);
+
+        return {
+          iso,
+          label: day.label,
+          passLabel,
+          isRestDay,
+          tags,
+          blocks
+        };
+      });
+    }
+
+    const STORAGE_KEY = "grade1_pt2_fujairah_done_v2";
+    const schedule = buildSchedule();
+    const daySelect = document.getElementById("daySelect");
+    const dayBanner = document.getElementById("dayBanner");
+    const blockList = document.getElementById("blockList");
+    const todayBtn = document.getElementById("todayBtn");
+    const resetDayBtn = document.getElementById("resetDayBtn");
+
+    function loadDone() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveDone(data) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch {}
+    }
+
+    let doneMap = loadDone();
+
+    schedule.forEach((d, i) => {
+      const opt = document.createElement("option");
+      opt.value = String(i);
+      opt.textContent = d.label;
+      daySelect.appendChild(opt);
+    });
+
+    function getLocalTodayIso() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function getDefaultDayIndex() {
+      const todayIso = getLocalTodayIso();
+      const found = schedule.findIndex((d) => d.iso === todayIso);
+      return found >= 0 ? found : 0;
+    }
+
+    let currentIndex = getDefaultDayIndex();
+    daySelect.value = String(currentIndex);
+
+    function render() {
+      const day = schedule[currentIndex];
+      const total = day.blocks.length;
+      const completed = day.blocks.filter((b) => Boolean(doneMap[b.id])).length;
+      const pct = total ? Math.round((completed / total) * 100) : 0;
+
+      dayBanner.innerHTML = `
+        <div class="day-title">${day.label}</div>
+        <div class="day-meta">${day.isRestDay ? "No-study rest day" : "Grade 1 PT2 Study Plan (PT2 starts Jan 5, 2027)"}</div>
+        <div class="pills">${day.tags.map((t) => `<span class="pill">${t}</span>`).join("")}</div>
+        <div class="progress-wrap">
+          <span>${completed} / ${total} done (${pct}%)</span>
+          <progress value="${completed}" max="${total}"></progress>
+        </div>
+      `;
+
+      blockList.innerHTML = "";
+      day.blocks.forEach((b) => {
+        const isDone = Boolean(doneMap[b.id]);
+        const el = document.createElement("div");
+        el.className = `block ${b.type}${isDone ? " done" : ""}`;
+        el.setAttribute("role", "button");
+        el.setAttribute("tabindex", "0");
+        el.setAttribute("aria-pressed", String(isDone));
+
+        el.innerHTML = `
+          <div class="checkbox">${isDone ? "✓" : ""}</div>
+          <div>
+            <div class="time">${b.time}</div>
+            <div class="block-title">${b.title}</div>
+            <div class="block-note">${b.note}</div>
+          </div>
+        `;
+
+        const toggle = () => {
+          doneMap[b.id] = !doneMap[b.id];
+          saveDone(doneMap);
+          render();
+        };
+
+        el.addEventListener("click", toggle);
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggle();
+          }
+        });
+
+        blockList.appendChild(el);
+      });
+    }
+
+    daySelect.addEventListener("change", () => {
+      currentIndex = Number(daySelect.value);
+      render();
+    });
+
+    todayBtn.addEventListener("click", () => {
+      currentIndex = getDefaultDayIndex();
+      daySelect.value = String(currentIndex);
+      render();
+    });
+
+    resetDayBtn.addEventListener("click", () => {
+      const day = schedule[currentIndex];
+      day.blocks.forEach((b) => delete doneMap[b.id]);
+      saveDone(doneMap);
+      render();
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>
