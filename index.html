@@ -210,7 +210,7 @@
   <header>
     <div class="top-bar">
       <div>
-        <h1>Grade 1 PT2 Timetable · v4</h1>
+        <h1>Grade 1 PT2 Timetable · v5</h1>
         <div class="sub">Fujairah · Dec 9, 2026 – Jan 3, 2027 (PT2 starts Jan 5)</div>
       </div>
       <div class="controls">
@@ -225,294 +225,271 @@
     <section class="day-banner" id="dayBanner"></section>
     <section class="block-list" id="blockList"></section>
     <section class="rules-box">
-      <strong>Built-In Rules:</strong>
+      <strong>Kid-Friendly Alternating Dynamic:</strong>
       <ul>
-        <li>Regular days: Wake at <strong>11:00 AM</strong>, ready by <strong>11:30 AM</strong> (Saturday keeps <strong>9:00 AM</strong> Madrasa class).</li>
-        <li>Daily <strong>30-minute Hindi Writing Practice</strong> on every study day.</li>
-        <li><strong>2 hours of daily Madrasa</strong>: <strong>30m Everyday Quran</strong> starting right when <strong>Maghrib</strong> prayer starts + 3-subject rotation across Fiqh, Duroos, Aqeedah, and Lisan (Tue/Thu/Sat classes + Sun 2h practice).</li>
-        <li>Fujairah actual prayer start times: <strong>+15m</strong> after Adaan for Dhuhr, Asr, and Isha; <strong>+5m</strong> after Adaan for Maghrib.</li>
-        <li>Dance &amp; Music breaks, external storybook reading, Malayalam as 2nd language, 2–3x portion coverage, compulsory <strong>ICT (Dec 9)</strong>, <strong>Arabic (Dec 10)</strong>, <strong>Islamic (Dec 11)</strong>, and full no-study rest on <strong>Dec 18</strong> and <strong>Jan 2</strong>.</li>
+        <li><strong>School Chapter Days:</strong> She focuses on <strong>ONE full school book chapter</strong> (with gentle mini-pauses so she doesn't get tired), plus daily 30m Hindi writing, breaks, storybooks, and 30m Everyday Quran right when Maghrib starts.</li>
+        <li><strong>Madrasa Book Days:</strong> She focuses on <strong>ONE full Madrasa book</strong> (Fiqh, Duroos, Aqeedah, or Lisan) across her Madrasa blocks, plus 30m Everyday Quran right when Maghrib starts.</li>
+        <li><strong>Wake &amp; Ready:</strong> Wake at <strong>11:00 AM</strong>, ready by <strong>11:30 AM</strong> on regular days (Saturday 9:00 AM Madrasa class intact).</li>
+        <li><strong>Fujairah Prayer Starts:</strong> <strong>+15m</strong> after Adaan for Dhuhr, Asr, and Isha; <strong>+5m</strong> after Adaan for Maghrib (with a 20m buffer).</li>
+        <li><strong>Rest Days:</strong> Full no-study rest on <strong>Dec 18</strong> and <strong>Jan 2</strong>.</li>
       </ul>
     </section>
   </main>
 
   <script>
+    // Mode "school" = One full school book chapter for the day
+    // Mode "madrasa" = One full Madrasa book for the day
+    // Mode "rest" = Full no-study rest day
     const DAY_PLANS = [
       {
-        date: "2026-12-09", label: "Wed, Dec 9", pass: "Pass 1",
+        date: "2026-12-09", label: "Wed, Dec 9", mode: "school", pass: "Pass 1", badge: "Compulsory ICT",
         dhuhrA: "12:11", asrA: "15:06", maghribA: "17:29", ishaA: "18:48",
         hindi: "Hindi Writing (30m): Vowels अ, आ, इ, ई tracing & neat strokes",
-        s1: { title: "Compulsory ICT (25m): Parts of a Computer & Mouse Click Game", note: "Spot monitor, keyboard, mouse & CPU on picture cards." },
-        st1: { title: "Storybook Time (20m): Picture Storybook Ch. 1", note: "Read aloud with voices & spot new words." },
-        s2: { title: "Math (25m): Counting & Number Names 1–50", note: "Clap-and-count game + match numerals to objects." },
-        s3: { title: "Malayalam 2nd Lang (20m): Malayalam Letter Sounds & Tracing", note: "Say & trace 4 Malayalam letters playfully." },
-        s4: { title: "English (20m): Phonics Rhymes & Action Verbs", note: "Act out jump, clap, hop & read short CVC lines." },
-        madrasa: "Fiqh, Duroos & Aqeedah"
+        mainSubject: "Compulsory ICT — Full Chapter 1: Parts of a Computer & How It Helps Us",
+        partA: "Read Chapter 1 aloud together & spot monitor, keyboard, mouse & CPU on picture cards.",
+        partB: "Act out mouse clicks & keyboard keys with fun play cards so Chapter 1 feels easy.",
+        partC: "Finish Chapter 1 quick oral check & circle the computer parts in her book.",
+        madrasaBook: "Fiqh Book"
       },
       {
-        date: "2026-12-10", label: "Thu, Dec 10", pass: "Pass 1",
+        date: "2026-12-10", label: "Thu, Dec 10", mode: "madrasa", pass: "Pass 1", badge: "Compulsory Arabic",
         dhuhrA: "12:12", asrA: "15:06", maghribA: "17:30", ishaA: "18:48",
         hindi: "Hindi Writing (30m): Vowels उ, ऊ, ऋ, ए, ऐ practice rows",
-        s1: { title: "Compulsory Arabic (25m): Arabic Alphabet Shapes & Harakat Sounds", note: "Trace 4 Arabic letters & sing Fatha/Kasra/Damma sounds." },
-        st1: { title: "Storybook Time (20m): Animal Adventure Storybook", note: "Point to pictures & predict what happens next." },
-        s2: { title: "Math (25m): Before, After & Between (1–50)", note: "Number-line hop game with small counters." },
-        s3: { title: "EVS (20m): My Body & Sense Organs", note: "Touch-and-name game for eyes, ears, nose, tongue & skin." },
-        s4: { title: "Malayalam 2nd Lang (20m): Everyday Malayalam Words & Oral Naming", note: "Name family, fruits & colors in Malayalam." },
-        madrasa: "Duroos, Aqeedah & Lisan"
+        madrasaBook: "Duroos Book — Full Book Focus",
+        madrasaA: "Read & repeat the core Duroos lessons from the book with playful call-and-response.",
+        madrasaB: "Practice speaking & recalling key Duroos lines and meanings in kid-friendly steps.",
+        madrasaC: "Recap the full Duroos book gently before pre-Maghrib music & dance.",
+        compulsoryNote: "Compulsory Arabic check-in: trace 3 Arabic letter shapes & sing Harakat sounds."
       },
       {
-        date: "2026-12-11", label: "Fri, Dec 11", pass: "Pass 1",
+        date: "2026-12-11", label: "Fri, Dec 11", mode: "school", pass: "Pass 1", badge: "Compulsory Islamic",
         dhuhrA: "12:12", asrA: "15:06", maghribA: "17:30", ishaA: "18:48",
         hindi: "Hindi Writing (30m): Vowels ओ, औ, अं, अः & stroke polish",
-        s1: { title: "Compulsory Islamic (25m): Good Manners, Duas & Kindness Stories", note: "Practice Salam, Bismillah, saying thank you & sharing." },
-        st1: { title: "Storybook Time (20m): Kindness & Friendship Storybook", note: "Talk about favorite characters & feelings." },
-        s2: { title: "English (25m): Naming Words (Nouns) — People, Places & Things", note: "Room scavenger hunt for nouns." },
-        s3: { title: "Math (20m): Comparing Numbers — Greater, Smaller & Equal", note: "Compare toy piles & pick the bigger/smaller group." },
-        s4: { title: "Malayalam 2nd Lang (20m): Malayalam Letter Tracing & Rhyme Chant", note: "Trace letters & chant a short Malayalam rhyme." },
-        madrasa: "Aqeedah, Lisan & Fiqh"
+        mainSubject: "Compulsory Islamic Studies — Full Chapter 1: Good Manners, Duas & Kindness",
+        partA: "Read Chapter 1 story & practice saying Salam, Bismillah, and thank you.",
+        partB: "Role-play sharing toys & helping family so the chapter sticks naturally.",
+        partC: "Quick gentle recap of Chapter 1 points with high-fives.",
+        madrasaBook: "Aqeedah Book"
       },
       {
-        date: "2026-12-12", label: "Sat, Dec 12", pass: "Pass 1",
+        date: "2026-12-12", label: "Sat, Dec 12", mode: "madrasa", pass: "Pass 1",
         dhuhrA: "12:13", asrA: "15:06", maghribA: "17:30", ishaA: "18:49",
         hindi: "Hindi Writing (30m): Consonant group क, ख, ग, घ, ङ writing",
-        s1: { title: "Math (25m): Simple Addition Within 20", note: "Use blocks/beads to add two small groups." },
-        st1: { title: "Storybook Time (20m): Nature & Garden Storybook", note: "Read a short story & retell the ending." },
-        s2: { title: "EVS (25m): Family, Home & Helpers Around Us", note: "Match helpers (doctor, teacher, baker) to tools." },
-        s3: { title: "English (20m): Sight Words & 3-Letter Word Building", note: "Swap first letters to make rhyming words." },
-        s4: { title: "Malayalam 2nd Lang (20m): Malayalam Reading & Word Match", note: "Match simple Malayalam words with pictures." },
-        madrasa: "Lisan, Fiqh & Duroos"
+        madrasaBook: "Aqeedah Book — Full Book Focus",
+        madrasaA: "Go through Aqeedah book lessons step by step in calm, clear child-sized bites.",
+        madrasaB: "Oral question-and-answer game using the Aqeedah book ideas.",
+        madrasaC: "Finish Aqeedah book walkthrough with gentle praise.",
+        compulsoryNote: null
       },
       {
-        date: "2026-12-13", label: "Sun, Dec 13", pass: "Pass 1",
+        date: "2026-12-13", label: "Sun, Dec 13", mode: "school", pass: "Pass 1",
         dhuhrA: "12:13", asrA: "15:07", maghribA: "17:30", ishaA: "18:49",
         hindi: "Hindi Writing (30m): Consonant group च, छ, ज, झ, ञ writing",
-        s1: { title: "Math (25m): Simple Subtraction Within 20", note: "Take-away snack/toy game to practice minus." },
-        st1: { title: "Storybook Time (20m): Illustrated Storybook Session", note: "Spot new vocabulary words on each page." },
-        s2: { title: "English (25m): Describing Words (Colors, Sizes & Shapes)", note: "Describe objects using big, small, round & bright." },
-        s3: { title: "EVS (20m): Healthy Food, Fruits & Good Habits", note: "Sort healthy vs. treat foods on paper plates." },
-        s4: { title: "Malayalam 2nd Lang (20m): Malayalam Sentence Speaking & Writing", note: "Speak & trace short Malayalam phrases." },
-        madrasa: "Fiqh, Duroos & Aqeedah"
+        mainSubject: "Math — Full Chapter 1: Numbers & Counting (1–50, Before/After/Between)",
+        partA: "Clap & count up to 50 and play before/after/between with small toys.",
+        partB: "Match number names & numerals from the full chapter at a relaxed pace.",
+        partC: "Solve a few fun chapter sums together with zero rush.",
+        madrasaBook: "Lisan Book"
       },
       {
-        date: "2026-12-14", label: "Mon, Dec 14", pass: "Pass 1",
+        date: "2026-12-14", label: "Mon, Dec 14", mode: "madrasa", pass: "Pass 1",
         dhuhrA: "12:14", asrA: "15:07", maghribA: "17:31", ishaA: "18:49",
         hindi: "Hindi Writing (30m): Consonant group ट, ठ, ड, ढ, ण writing",
-        s1: { title: "EVS (25m): Plants Around Us — Roots, Stem, Leaves & Flowers", note: "Draw a small plant & label its parts." },
-        st1: { title: "Storybook Time (20m): Forest & Birds Storybook", note: "Read together & answer 2 fun story questions." },
-        s2: { title: "Math (25m): 2D Shapes — Circle, Square, Triangle & Rectangle", note: "Find shapes around the room & trace corners/sides." },
-        s3: { title: "English (20m): This / That & Picture Sentences", note: "Point to near/far items & say simple sentences." },
-        s4: { title: "Malayalam 2nd Lang (20m): Malayalam Letter Drill & Oral Recall", note: "Quick flashcard recall of Malayalam letters." },
-        madrasa: "Duroos, Aqeedah & Lisan"
+        madrasaBook: "Lisan Book — Full Book Focus",
+        madrasaA: "Read & practice vocabulary and expressions from the full Lisan book.",
+        madrasaB: "Speak short phrases from the Lisan book in a playful mini-game.",
+        madrasaC: "Wrap up the Lisan book session calmly.",
+        compulsoryNote: null
       },
       {
-        date: "2026-12-15", label: "Tue, Dec 15", pass: "Pass 1",
+        date: "2026-12-15", label: "Tue, Dec 15", mode: "school", pass: "Pass 1",
         dhuhrA: "12:14", asrA: "15:07", maghribA: "17:31", ishaA: "18:50",
         hindi: "Hindi Writing (30m): Consonant group त, थ, द, ध, न writing",
-        s1: { title: "English (25m): Action Sentences & Picture Comprehension", note: "Look at a picture & build 3 short sentences." },
-        st1: { title: "Storybook Time (20m): Funny Mishap Storybook", note: "Laugh along & act out a funny line." },
-        s2: { title: "Math (25m): Skip Counting by 2s, 5s & 10s", note: "Hop on cushions counting by 2s, 5s & 10s." },
-        s3: { title: "EVS (20m): Animals & Where They Live", note: "Match land, water & pet animals to homes." },
-        s4: { title: "Malayalam 2nd Lang (20m): Malayalam Spelling & Reading Bits", note: "Read & copy simple Malayalam words." },
-        madrasa: "Aqeedah, Lisan & Fiqh"
+        mainSubject: "English — Full Chapter 1: Phonics Sounds, Sight Words & Naming Words",
+        partA: "Read the chapter passage aloud & spot naming words around the room.",
+        partB: "Play sight-word & phonics matching games from Chapter 1.",
+        partC: "Read 2–3 easy lines from the chapter to finish strong.",
+        madrasaBook: "Fiqh Book"
       },
       {
-        date: "2026-12-16", label: "Wed, Dec 16", pass: "Pass 1",
+        date: "2026-12-16", label: "Wed, Dec 16", mode: "madrasa", pass: "Pass 1",
         dhuhrA: "12:15", asrA: "15:08", maghribA: "17:31", ishaA: "18:50",
         hindi: "Hindi Writing (30m): Consonant group प, फ, ब, भ, म writing",
-        s1: { title: "Math (25m): Tens & Ones Place Value", note: "Bundle 10s & count loose ones with sticks/blocks." },
-        st1: { title: "Storybook Time (20m): Ocean & Sea Creatures Storybook", note: "Read aloud & name sea animals from the story." },
-        s2: { title: "EVS (25m): Water, Weather & Seasons", note: "Talk about sunny, rainy & breezy days." },
-        s3: { title: "English (20m): One & Many (Singular / Plural 's')", note: "Turn single words into plurals with play cards." },
-        s4: { title: "Malayalam 2nd Lang (20m): Malayalam Oral Storytelling & Letters", note: "Tell a 2-line story & trace letters." },
-        madrasa: "Lisan, Fiqh & Duroos"
+        madrasaBook: "Fiqh Book — Full Book Focus",
+        madrasaA: "Work through the full Fiqh book lessons gently and clearly.",
+        madrasaB: "Practice everyday Fiqh steps & easy oral recall.",
+        madrasaC: "Complete the Fiqh book review calmly before break.",
+        compulsoryNote: null
       },
       {
-        date: "2026-12-17", label: "Thu, Dec 17", pass: "Pass 1",
+        date: "2026-12-17", label: "Thu, Dec 17", mode: "school", pass: "Pass 1",
         dhuhrA: "12:15", asrA: "15:08", maghribA: "17:32", ishaA: "18:51",
         hindi: "Hindi Writing (30m): Consonant group य, र, ल, व, श, ष, स, ह writing",
-        s1: { title: "English (25m): Rhyming Pairs, Vowels A-E-I-O-U & Reading", note: "Spot vowels inside short words & read aloud." },
-        st1: { title: "Storybook Time (20m): Travel & Vehicles Storybook", note: "Read a story about cars, trains & boats." },
-        s2: { title: "Math (25m): Everyday Word Problems (Add & Take Away)", note: "Act out mini story sums with toys." },
-        s3: { title: "EVS (20m): Transport & Safety Rules (Road & Home)", note: "Practice stop/look/listen safety steps." },
-        s4: { title: "Malayalam 2nd Lang (20m): Malayalam Pass 1 Mini Check", note: "Fun oral & writing check of Pass 1 topics." },
-        madrasa: "Fiqh, Duroos & Aqeedah"
+        mainSubject: "EVS & Malayalam (2nd Lang) Chapter — Full Chapter 1: Myself, Body & Family",
+        partA: "Read the chapter on body parts, sense organs & family with picture pointing.",
+        partB: "Say key words in Malayalam (2nd language) & do a gentle oral quiz.",
+        partC: "Finish Chapter 1 wrap-up before rest day tomorrow.",
+        madrasaBook: "Duroos Book"
       },
       {
-        date: "2026-12-18", label: "Fri, Dec 18", pass: "Rest Day",
+        date: "2026-12-18", label: "Fri, Dec 18", mode: "rest", pass: "Rest Day",
         dhuhrA: "12:16", asrA: "15:09", maghribA: "17:32", ishaA: "18:51",
-        rest: true,
-        madrasa: "Duroos, Aqeedah & Lisan"
+        madrasaBook: "Rest Day"
       },
       {
-        date: "2026-12-19", label: "Sat, Dec 19", pass: "Pass 2",
+        date: "2026-12-19", label: "Sat, Dec 19", mode: "madrasa", pass: "Pass 2",
         dhuhrA: "12:16", asrA: "15:09", maghribA: "17:33", ishaA: "18:52",
-        hindi: "Hindi Writing (30m): Two-letter & three-letter Hindi words (दो/तीन अक्षर)",
-        s1: { title: "Math Pass 2 (25m): Numbers 1–100 & Missing Numbers", note: "Fill missing numbers on a 1–100 chart." },
-        st1: { title: "Storybook Time (20m): Illustrated Storybook Session", note: "Read with expression & pick favorite words." },
-        s2: { title: "English Pass 2 (25m): Nouns, Pronouns & Simple Sentences", note: "Swap names for he/she/it/they in short lines." },
-        s3: { title: "EVS Pass 2 (20m): Body, Sense Organs & Healthy Habits", note: "Quick quiz game on body parts & habits." },
-        s4: { title: "Malayalam Pass 2 (20m): Malayalam Letters & Word Building", note: "Join letters & read familiar words." },
-        madrasa: "Aqeedah, Lisan & Fiqh"
+        hindi: "Hindi Writing (30m): Two-letter & three-letter Hindi words",
+        madrasaBook: "Duroos Book (Pass 2) — Full Book Focus",
+        madrasaA: "Revisit the full Duroos book for Pass 2 with calm repetition.",
+        madrasaB: "Practice speaking & answering Duroos questions aloud.",
+        madrasaC: "Finish Duroos Pass 2 walkthrough cleanly.",
+        compulsoryNote: null
       },
       {
-        date: "2026-12-20", label: "Sun, Dec 20", pass: "Pass 2",
+        date: "2026-12-20", label: "Sun, Dec 20", mode: "school", pass: "Pass 2",
         dhuhrA: "12:16", asrA: "15:10", maghribA: "17:33", ishaA: "18:52",
-        hindi: "Hindi Writing (30m): Four-letter Hindi words & neat spacing (चार अक्षर)",
-        s1: { title: "EVS Pass 2 (25m): Plants, Animals & Habitats", note: "Sort plants & animals by habitat cards." },
-        st1: { title: "Storybook Time (20m): Mystery & Discovery Storybook", note: "Guess clues from pictures before turning pages." },
-        s2: { title: "Math Pass 2 (25m): Addition & Subtraction Speed Drill", note: "Playful fast-answer flashcard rounds." },
-        s3: { title: "English Pass 2 (20m): Opposites & Describing Words", note: "Match hot/cold, big/small, happy/sad." },
-        s4: { title: "Malayalam Pass 2 (20m): Malayalam Vocabulary & Reading", note: "Read & say everyday Malayalam words." },
-        madrasa: "Lisan, Fiqh & Duroos"
+        hindi: "Hindi Writing (30m): Four-letter Hindi words & neat spacing",
+        mainSubject: "Math (Pass 2) — Full Chapter 2: Addition & Subtraction Within 20",
+        partA: "Use blocks/beads to act out adding & taking away in Chapter 2.",
+        partB: "Play a relaxed card game on Chapter 2 number facts.",
+        partC: "Try 4 easy Chapter 2 sums together & celebrate effort.",
+        madrasaBook: "Aqeedah Book"
       },
       {
-        date: "2026-12-21", label: "Mon, Dec 21", pass: "Pass 2",
+        date: "2026-12-21", label: "Mon, Dec 21", mode: "madrasa", pass: "Pass 2",
         dhuhrA: "12:17", asrA: "15:10", maghribA: "17:34", ishaA: "18:52",
         hindi: "Hindi Writing (30m): Aa (आ) matra words & neat line writing",
-        s1: { title: "English Pass 2 (25m): Short Paragraph Reading & Questions", note: "Read a 4-line paragraph & answer who/what." },
-        st1: { title: "Storybook Time (20m): Folktale Storybook", note: "Retell the main lesson in kid-friendly words." },
-        s2: { title: "Math Pass 2 (25m): Shapes, Patterns & Measurement", note: "Complete color/shape patterns & compare lengths." },
-        s3: { title: "EVS Pass 2 (20m): Seasons, Sky & Day/Night", note: "Compare day sky vs. night sky features." },
-        s4: { title: "Malayalam Pass 2 (20m): Malayalam Sentence Practice", note: "Speak & trace simple Malayalam sentences." },
-        madrasa: "Fiqh, Duroos & Aqeedah"
+        madrasaBook: "Aqeedah Book (Pass 2) — Full Book Focus",
+        madrasaA: "Read through the full Aqeedah book again for deeper familiarity.",
+        madrasaB: "Fun oral game on key points from the Aqeedah book.",
+        madrasaC: "Wrap up Aqeedah Pass 2 gently.",
+        compulsoryNote: null
       },
       {
-        date: "2026-12-22", label: "Tue, Dec 22", pass: "Pass 2",
+        date: "2026-12-22", label: "Tue, Dec 22", mode: "school", pass: "Pass 2",
         dhuhrA: "12:17", asrA: "15:11", maghribA: "17:34", ishaA: "18:53",
         hindi: "Hindi Writing (30m): I (इ) & Ee (ई) matra words writing",
-        s1: { title: "Math Pass 2 (25m): Tens, Ones & Ordering Numbers", note: "Arrange numbers from smallest to biggest." },
-        st1: { title: "Storybook Time (20m): Friendship Storybook", note: "Pick a favorite scene & draw/talk about it." },
-        s2: { title: "EVS Pass 2 (25m): Community Helpers & Places in Neighborhood", note: "Match school, hospital, post office & market." },
-        s3: { title: "English Pass 2 (20m): Punctuation — Capital Letters & Full Stops", note: "Spot capitals at start & periods at end." },
-        s4: { title: "Malayalam Pass 2 (20m): Malayalam Letter & Word Game", note: "Find matching Malayalam letters/words." },
-        madrasa: "Duroos, Aqeedah & Lisan"
+        mainSubject: "English (Pass 2) — Full Chapter 2: Action Words, Describing Words & Sentences",
+        partA: "Act out verbs & describe objects with color/size/shape words from Chapter 2.",
+        partB: "Build short, silly-but-right sentences from the chapter.",
+        partC: "Read Chapter 2 short lines aloud to finish.",
+        madrasaBook: "Lisan Book"
       },
       {
-        date: "2026-12-23", label: "Wed, Dec 23", pass: "Pass 2",
+        date: "2026-12-23", label: "Wed, Dec 23", mode: "madrasa", pass: "Pass 2",
         dhuhrA: "12:18", asrA: "15:11", maghribA: "17:35", ishaA: "18:54",
         hindi: "Hindi Writing (30m): U (उ) & Oo (ऊ) matra words writing",
-        s1: { title: "English Pass 2 (25m): Prepositions (In, On, Under, Behind)", note: "Place a small toy in/on/under/behind a box." },
-        st1: { title: "Storybook Time (20m): Adventure Storybook", note: "Read aloud & spot action words." },
-        s2: { title: "Math Pass 2 (25m): Word Problems & Mixed Practice", note: "Solve 5 fun picture/word sums." },
-        s3: { title: "EVS Pass 2 (20m): Good Habits, Cleanliness & Safety", note: "Review handwashing, brushing & safety." },
-        s4: { title: "Malayalam Pass 2 (20m): Malayalam Oral & Writing Drill", note: "Practice reading & writing Malayalam words." },
-        madrasa: "Aqeedah, Lisan & Fiqh"
+        madrasaBook: "Lisan Book (Pass 2) — Full Book Focus",
+        madrasaA: "Go through the full Lisan book for Pass 2 vocabulary & phrasing.",
+        madrasaB: "Say Lisan book phrases & match meanings playfully.",
+        madrasaC: "Finish Lisan Pass 2 session calmly.",
+        compulsoryNote: null
       },
       {
-        date: "2026-12-24", label: "Thu, Dec 24", pass: "Pass 2",
+        date: "2026-12-24", label: "Thu, Dec 24", mode: "school", pass: "Pass 2",
         dhuhrA: "12:18", asrA: "15:12", maghribA: "17:35", ishaA: "18:54",
         hindi: "Hindi Writing (30m): E (ए) & Ai (ऐ) matra words writing",
-        s1: { title: "Math Pass 2 (25m): Skip Counting & Time/Money Basics", note: "Count coins/tokens & skip count together." },
-        st1: { title: "Storybook Time (20m): Humorous Storybook", note: "Enjoy funny lines & character voices." },
-        s2: { title: "EVS Pass 2 (25m): All PT2 EVS Topics Review Game", note: "True/false & picture-clue review." },
-        s3: { title: "English Pass 2 (20m): Spelling & Sentence Completion", note: "Fill missing words in easy sentences." },
-        s4: { title: "Malayalam Pass 2 (20m): Malayalam Reading Check", note: "Read short Malayalam words & phrases." },
-        madrasa: "Lisan, Fiqh & Duroos"
+        mainSubject: "EVS & Malayalam (Pass 2) — Full Chapter 2: Plants, Animals & Homes",
+        partA: "Explore Chapter 2 on plants, animals & where they live with picture cards.",
+        partB: "Practice related Malayalam (2nd language) words & simple naming.",
+        partC: "Quick gentle recap of Chapter 2 before break.",
+        madrasaBook: "Fiqh Book"
       },
       {
-        date: "2026-12-25", label: "Fri, Dec 25", pass: "Pass 2",
+        date: "2026-12-25", label: "Fri, Dec 25", mode: "madrasa", pass: "Pass 2",
         dhuhrA: "12:19", asrA: "15:12", maghribA: "17:36", ishaA: "18:55",
         hindi: "Hindi Writing (30m): O (ओ) & Au (औ) matra words writing",
-        s1: { title: "English Pass 2 (25m): Reading Fluency & Comprehension", note: "Read short passages & answer questions." },
-        st1: { title: "Storybook Time (20m): Family & Coziness Storybook", note: "Calm story reading & discussion." },
-        s2: { title: "Math Pass 2 (25m): Addition, Subtraction & Shapes Check", note: "Mixed playful worksheet/game." },
-        s3: { title: "EVS Pass 2 (20m): Living & Non-Living Things", note: "Sort living vs. non-living items." },
-        s4: { title: "Malayalam Pass 2 (20m): Malayalam Writing & Speaking", note: "Write & speak Malayalam words clearly." },
-        madrasa: "Fiqh, Duroos & Aqeedah"
+        madrasaBook: "Fiqh Book (Pass 2) — Full Book Focus",
+        madrasaA: "Review the full Fiqh book step by step for Pass 2.",
+        madrasaB: "Oral practice of Fiqh book rules & everyday examples.",
+        madrasaC: "Finish Fiqh Pass 2 calmly.",
+        compulsoryNote: null
       },
       {
-        date: "2026-12-26", label: "Sat, Dec 26", pass: "Pass 2",
+        date: "2026-12-26", label: "Sat, Dec 26", mode: "school", pass: "Pass 2",
         dhuhrA: "12:19", asrA: "15:13", maghribA: "17:36", ishaA: "18:55",
         hindi: "Hindi Writing (30m): Anusvaar / Chandrabindu / Visarga word practice",
-        s1: { title: "Math Pass 2 Wrap-Up (25m): Tricky Sums & Number Sense", note: "Revisit any tricky math questions gently." },
-        st1: { title: "Storybook Time (20m): Favorite Storybook Choice", note: "Let her pick the storybook & read along." },
-        s2: { title: "English Pass 2 Wrap-Up (25m): Grammar & Reading Recap", note: "Quick review of nouns, verbs & reading." },
-        s3: { title: "EVS Pass 2 Wrap-Up (20m): Full EVS Recap", note: "Review weak EVS spots with fun prompts." },
-        s4: { title: "Malayalam Pass 2 Wrap-Up (20m): Full Malayalam 2nd Lang Recap", note: "Recap letters, words & speaking." },
-        madrasa: "Duroos, Aqeedah & Lisan"
+        mainSubject: "Math — Full Chapter 3: Shapes, Patterns, Tens & Ones",
+        partA: "Spot 2D shapes around the room & make patterns from Chapter 3.",
+        partB: "Group tens & ones with counters in a friendly game.",
+        partC: "Wrap up Chapter 3 with easy confidence.",
+        madrasaBook: "Duroos Book"
       },
       {
-        date: "2026-12-27", label: "Sun, Dec 27", pass: "Pass 3",
+        date: "2026-12-27", label: "Sun, Dec 27", mode: "madrasa", pass: "Pass 3",
         dhuhrA: "12:20", asrA: "15:13", maghribA: "17:37", ishaA: "18:56",
         hindi: "Hindi Writing (30m): Neat Hindi words & short phrases writing",
-        s1: { title: "Math Pass 3 (25m): Rapid Counting, Place Value & Shapes", note: "Upbeat mini-rounds of Grade 1 Math." },
-        st1: { title: "Storybook Time (20m): Short Illustrated Storybook", note: "Read & talk about new words." },
-        s2: { title: "English Pass 3 (25m): Phonics, Sight Words & Sentences", note: "Quick word cards & sentence reading." },
-        s3: { title: "EVS Pass 3 (20m): Body, Plants, Animals & Habits", note: "Fast picture-card review." },
-        s4: { title: "Malayalam Pass 3 (20m): Malayalam Speedy Word & Letter Run", note: "Fun quick recall of Malayalam." },
-        madrasa: "Aqeedah, Lisan & Fiqh"
+        madrasaBook: "Duroos Book (Pass 3) — Full Book Final Run",
+        madrasaA: "Smooth Pass 3 walkthrough of the full Duroos book.",
+        madrasaB: "Quick, happy oral recall of key Duroos book points.",
+        madrasaC: "Finish Duroos Pass 3 with a smile.",
+        compulsoryNote: null
       },
       {
-        date: "2026-12-28", label: "Mon, Dec 28", pass: "Pass 3",
+        date: "2026-12-28", label: "Mon, Dec 28", mode: "school", pass: "Pass 3",
         dhuhrA: "12:20", asrA: "15:14", maghribA: "17:38", ishaA: "18:56",
         hindi: "Hindi Writing (30m): Hindi word spelling & neatness check",
-        s1: { title: "English Pass 3 (25m): Comprehension & Grammar Boost", note: "Short reading & grammar mini-game." },
-        st1: { title: "Storybook Time (20m): Storybook Break", note: "Relaxing story time between blocks." },
-        s2: { title: "Math Pass 3 (25m): Addition & Subtraction Confidence Drill", note: "Build speed & accuracy with fun games." },
-        s3: { title: "EVS Pass 3 (20m): Helpers, Water, Weather & Safety", note: "Quick oral Q&A game." },
-        s4: { title: "Malayalam Pass 3 (20m): Malayalam Reading & Writing Run", note: "Practice reading short lines & letters." },
-        madrasa: "Lisan, Fiqh & Duroos"
+        mainSubject: "English (Pass 3) — Full Chapter 3: Reading Comprehension, Prepositions & Punctuation",
+        partA: "Read Chapter 3 short story & play in/on/under/behind with a toy.",
+        partB: "Spot capital letters & full stops in a relaxed game.",
+        partC: "Finish Chapter 3 Pass 3 check gently.",
+        madrasaBook: "Aqeedah Book"
       },
       {
-        date: "2026-12-29", label: "Tue, Dec 29", pass: "Pass 3",
+        date: "2026-12-29", label: "Tue, Dec 29", mode: "madrasa", pass: "Pass 3",
         dhuhrA: "12:21", asrA: "15:15", maghribA: "17:38", ishaA: "18:57",
         hindi: "Hindi Writing (30m): Short 2-word Hindi phrases writing",
-        s1: { title: "Math Pass 3 (25m): Word Sums & Pattern Game", note: "Solve fun story sums & spot patterns." },
-        st1: { title: "Storybook Time (20m): Storybook Break", note: "Read together & enjoy." },
-        s2: { title: "EVS Pass 3 (25m): Full PT2 EVS Mini-Challenge", note: "Playful challenge across all EVS units." },
-        s3: { title: "English Pass 3 (20m): Sentence Writing & Spellings", note: "Write & read short Grade 1 sentences." },
-        s4: { title: "Malayalam Pass 3 (20m): Malayalam Vocabulary & Phrases", note: "Quick oral & letter check." },
-        madrasa: "Fiqh, Duroos & Aqeedah"
+        madrasaBook: "Aqeedah Book (Pass 3) — Full Book Final Run",
+        madrasaA: "Calm Pass 3 review of the full Aqeedah book.",
+        madrasaB: "Playful oral Q&A on Aqeedah book highlights.",
+        madrasaC: "Complete Aqeedah Pass 3 cleanly.",
+        compulsoryNote: null
       },
       {
-        date: "2026-12-30", label: "Wed, Dec 30", pass: "Pass 3",
+        date: "2026-12-30", label: "Wed, Dec 30", mode: "school", pass: "Pass 3",
         dhuhrA: "12:21", asrA: "15:15", maghribA: "17:39", ishaA: "18:57",
         hindi: "Hindi Writing (30m): Hindi handwriting polish & favorite words",
-        s1: { title: "English Pass 3 (25m): Full PT2 English Mini-Challenge", note: "Reading, phonics & grammar games." },
-        st1: { title: "Storybook Time (20m): Storybook Break", note: "Calm story reading." },
-        s2: { title: "Math Pass 3 (25m): Full PT2 Math Mini-Challenge", note: "Numbers, add/subtract, shapes & word sums." },
-        s3: { title: "EVS Pass 3 (20m): Weak-Spot EVS Boost", note: "Focus only on any tricky EVS item." },
-        s4: { title: "Malayalam Pass 3 (20m): Malayalam Confidence Boost", note: "Friendly reading & speaking practice." },
-        madrasa: "Duroos, Aqeedah & Lisan"
+        mainSubject: "EVS & Malayalam (Pass 3) — Full Chapter 3: Helpers, Water, Weather & Safety",
+        partA: "Go through Chapter 3 on helpers, weather, water & safety with fun clues.",
+        partB: "Practice Malayalam (2nd language) words & short phrases gently.",
+        partC: "Finish Chapter 3 Pass 3 review calmly.",
+        madrasaBook: "Lisan Book"
       },
       {
-        date: "2026-12-31", label: "Thu, Dec 31", pass: "Pass 3",
+        date: "2026-12-31", label: "Thu, Dec 31", mode: "madrasa", pass: "Pass 3",
         dhuhrA: "12:22", asrA: "15:16", maghribA: "17:39", ishaA: "18:58",
         hindi: "Hindi Writing (30m): Neat Hindi word & letter review writing",
-        s1: { title: "Math Pass 3 (25m): Mixed PT2 Math Game", note: "Short playful rounds with high-fives." },
-        st1: { title: "Storybook Time (20m): Storybook Break", note: "Read a fun story together." },
-        s2: { title: "English Pass 3 (25m): Mixed PT2 English Game", note: "Short words, sentences & reading." },
-        s3: { title: "EVS Pass 3 (20m): Mixed PT2 EVS Game", note: "Quick recap of key EVS points." },
-        s4: { title: "Malayalam Pass 3 (20m): Malayalam Mini-Recap", note: "Light & cheerful Malayalam recap." },
-        madrasa: "Aqeedah, Lisan & Fiqh"
+        madrasaBook: "Lisan Book (Pass 3) — Full Book Final Run",
+        madrasaA: "Light Pass 3 walkthrough of the full Lisan book.",
+        madrasaB: "Fun speaking & word-recall game from the Lisan book.",
+        madrasaC: "Wrap up Lisan Pass 3 cheerfully.",
+        compulsoryNote: null
       },
       {
-        date: "2027-01-01", label: "Fri, Jan 1", pass: "Pass 3",
+        date: "2027-01-01", label: "Fri, Jan 1", mode: "school", pass: "Pass 3",
         dhuhrA: "12:20", asrA: "15:17", maghribA: "17:39", ishaA: "18:58",
         hindi: "Hindi Writing (30m): New Year neat Hindi writing practice",
-        s1: { title: "Math Pass 3 (25m): Gentle Math Confidence Check", note: "Easy-to-medium confidence boosters." },
-        st1: { title: "Storybook Time (20m): Storybook Break", note: "Read an illustrated story." },
-        s2: { title: "English Pass 3 (25m): Gentle English Confidence Check", note: "Reading & short word practice." },
-        s3: { title: "EVS Pass 3 (20m): Gentle EVS Confidence Check", note: "Light recap of main topics." },
-        s4: { title: "Malayalam Pass 3 (20m): Malayalam Light Recap", note: "Friendly Malayalam word check." },
-        madrasa: "Lisan, Fiqh & Duroos"
+        mainSubject: "Math (Pass 3) — Full Chapter 4: Word Problems & Number Confidence",
+        partA: "Act out 3–4 simple word problems from Chapter 4 with toys.",
+        partB: "Easy number & addition/subtraction confidence game.",
+        partC: "Calm finish on Chapter 4 Pass 3.",
+        madrasaBook: "Fiqh Book"
       },
       {
-        date: "2027-01-02", label: "Sat, Jan 2", pass: "Rest Day",
+        date: "2027-01-02", label: "Sat, Jan 2", mode: "rest", pass: "Rest Day",
         dhuhrA: "12:21", asrA: "15:18", maghribA: "17:40", ishaA: "18:59",
-        rest: true,
-        madrasa: "Fiqh, Duroos & Aqeedah"
+        madrasaBook: "Rest Day"
       },
       {
-        date: "2027-01-03", label: "Sun, Jan 3", pass: "Pass 3",
+        date: "2027-01-03", label: "Sun, Jan 3", mode: "madrasa", pass: "Pass 3",
         dhuhrA: "12:21", asrA: "15:18", maghribA: "17:41", ishaA: "18:59",
         hindi: "Hindi Writing (30m): Calm final Hindi writing practice",
-        s1: { title: "Math Final Calm Scan (25m): Easy Wins & Key Ideas", note: "Low-stress review ahead of PT2 (Jan 5)." },
-        st1: { title: "Storybook Time (20m): Relaxing Storybook", note: "Calm story break before next block." },
-        s2: { title: "English Final Calm Scan (25m): Reading & Key Words", note: "Light, encouraging recap." },
-        s3: { title: "EVS Final Calm Scan (20m): Key Facts & Habits", note: "Light recap with no pressure." },
-        s4: { title: "Malayalam Final Calm Scan (20m): Malayalam 2nd Lang Check", note: "Calm final Malayalam check & pack-up." },
-        madrasa: "Duroos, Aqeedah & Lisan"
+        madrasaBook: "Fiqh Book (Pass 3) — Calm Final Book Walk",
+        madrasaA: "Low-stress final walkthrough of the full Fiqh book.",
+        madrasaB: "Gentle oral recap of key points with no pressure.",
+        madrasaC: "Calm wrap-up ahead of PT2 starting Jan 5.",
+        compulsoryNote: null
       }
     ];
 
@@ -552,13 +529,13 @@
 
         const blocks = [];
 
-        if (day.rest) {
+        if (day.mode === "rest") {
           blocks.push(
             { id: `${iso}-wake`, type: "rest", time: fmtRange("11:00", "11:30"), title: "Wake Up (11:00 AM) & Ready by 11:30 AM", note: "No-study rest day — slow morning & easy start." },
             { id: `${iso}-dance1`, type: "play", time: fmtRange("11:30", "12:15"), title: "Dance & Music Break (45m)", note: "Fun songs, dancing & stretching — zero PT2 study today." },
             { id: `${iso}-story1`, type: "play", time: fmtRange("12:15", dhuhrStart), title: "External Storybook Reading", note: "Relaxing story time before Dhuhr." },
             { id: `${iso}-dhuhr`, type: "prayer", time: fmtRange(dhuhrStart, addMins(dhuhrStart, 20)), title: "Dhuhr Prayer", note: `Starts 15m after Adaan (${fmt12(day.dhuhrA)}) + 20m buffer.` },
-            { id: `${iso}-madrasa-rest`, type: "madrasa", time: fmtRange("13:15", "14:45"), title: `Madrasa Rotation (1.5h): ${day.madrasa}`, note: "3-subject rotation + 30m Quran after Maghrib = 2h daily Madrasa." },
+            { id: `${iso}-madrasa-rest`, type: "madrasa", time: fmtRange("13:15", "14:45"), title: "Madrasa Rotation (1.5h)", note: "Gentle rotation + 30m Quran after Maghrib = 2h daily Madrasa." },
             { id: `${iso}-play2`, type: "play", time: fmtRange("14:45", asrStart), title: "Dance & Music + Storybook Break", note: "Playful afternoon rest-day break." },
             { id: `${iso}-asr`, type: "prayer", time: fmtRange(asrStart, addMins(asrStart, 20)), title: "Asr Prayer", note: `Starts 15m after Adaan (${fmt12(day.asrA)}) + 20m buffer.` },
             { id: `${iso}-story2`, type: "play", time: fmtRange(addMins(asrStart, 25), maghribStart), title: "Evening Story & Free Play", note: "Calm rest-day wind-down before Maghrib." },
@@ -566,12 +543,18 @@
             { id: `${iso}-quran`, type: "madrasa", time: fmtRange(quranStart, quranEnd), title: "Everyday Quran (30m — Right After Maghrib Start)", note: "Starts at Maghrib start time; completes 2h daily Madrasa." },
             { id: `${iso}-isha`, type: "prayer", time: fmtRange(ishaStart, addMins(ishaStart, 20)), title: "Isha Prayer", note: `Starts 15m after Adaan (${fmt12(day.ishaA)}) + 20m buffer.` }
           );
-          return { iso, label: day.label, isRest: true, tags: ["No-Study Rest Day", "2h Madrasa", "30m Quran Post-Maghrib"], blocks };
+          return {
+            iso,
+            label: day.label,
+            mode: "rest",
+            tags: ["No-Study Rest Day", "2h Madrasa", "30m Quran Post-Maghrib"],
+            blocks
+          };
         }
 
         if (dow === 6) {
           blocks.push(
-            { id: `${iso}-sat-madrasa`, type: "madrasa", time: fmtRange("09:00", "10:30"), title: `Saturday Madrasa Class (1.5h): ${day.madrasa}`, note: "Saturday 9:00 AM Madrasa class + 30m Quran after Maghrib = 2h daily Madrasa." },
+            { id: `${iso}-sat-madrasa`, type: "madrasa", time: fmtRange("09:00", "10:30"), title: `Saturday Madrasa Class (1.5h): ${day.madrasaBook}`, note: "Saturday 9:00 AM Madrasa class + 30m Quran after Maghrib = 2h daily Madrasa." },
             { id: `${iso}-sat-ready`, type: "rest", time: fmtRange("10:30", "11:30"), title: "Snack, Music & Get Ready", note: "Freshen up and reset after morning Madrasa." }
           );
         } else {
@@ -587,34 +570,41 @@
         );
 
         const b1Start = addMins(dhuhrStart, 25);
-        const b1End = addMins(b1Start, 25);
+        const b1End = addMins(b1Start, 30);
         const s1End = addMins(b1End, 20);
-        const b2End = addMins(s1End, 25);
-        const b3End = addMins(b2End, 20);
-        const d2End = addMins(b3End, 15);
-        const b4End = addMins(d2End, 20);
+        const b2End = addMins(s1End, 30);
+        const d2End = addMins(b2End, 15);
+        const b3End = addMins(d2End, 25);
 
-        blocks.push(
-          { id: `${iso}-s1`, type: "study", time: fmtRange(b1Start, b1End), title: day.s1.title, note: `${day.pass} · ${day.s1.note}` },
-          { id: `${iso}-st1`, type: "play", time: fmtRange(b1End, s1End), title: day.st1.title, note: day.st1.note },
-          { id: `${iso}-s2`, type: "study", time: fmtRange(s1End, b2End), title: day.s2.title, note: `${day.pass} · ${day.s2.note}` },
-          { id: `${iso}-s3`, type: "study", time: fmtRange(b2End, b3End), title: day.s3.title, note: `${day.pass} · ${day.s3.note}` },
-          { id: `${iso}-dance2`, type: "play", time: fmtRange(b3End, d2End), title: "Dance & Music Break (15m)", note: "Energetic song & dance break between study blocks." },
-          { id: `${iso}-s4`, type: "study", time: fmtRange(d2End, b4End), title: day.s4.title, note: `${day.pass} · ${day.s4.note}` }
-        );
+        if (day.mode === "school") {
+          blocks.push(
+            { id: `${iso}-sc1`, type: "study", time: fmtRange(b1Start, b1End), title: `${day.mainSubject} — Part 1 (30m)`, note: `${day.pass} · ${day.partA}` },
+            { id: `${iso}-st1`, type: "play", time: fmtRange(b1End, s1End), title: "External Storybook Break (20m)", note: "Relaxing story break so her brain stays fresh for the rest of the chapter." },
+            { id: `${iso}-sc2`, type: "study", time: fmtRange(s1End, b2End), title: `${day.mainSubject} — Part 2 (30m)`, note: `${day.pass} · ${day.partB}` },
+            { id: `${iso}-dance2`, type: "play", time: fmtRange(b2End, d2End), title: "Dance & Music Break (15m)", note: "Wiggle, dance & recharge before finishing the chapter." },
+            { id: `${iso}-sc3`, type: "study", time: fmtRange(d2End, b3End), title: `${day.mainSubject} — Chapter Wrap-Up (25m)`, note: `${day.pass} · ${day.partC}` }
+          );
+        } else {
+          // Madrasa Book Day: gentle light school/storybook play + full Madrasa book focus
+          blocks.push(
+            { id: `${iso}-st1`, type: "play", time: fmtRange(b1Start, b1End), title: "External Storybook & Light Play (30m)", note: "Easy kid-friendly story & play before Madrasa book time." },
+            { id: `${iso}-mb1`, type: "madrasa", time: fmtRange(b1End, s1End), title: `${day.madrasaBook} — Read & Learn (20m)`, note: `${day.pass} · ${day.madrasaA}` },
+            { id: `${iso}-mb2`, type: "madrasa", time: fmtRange(s1End, b2End), title: `${day.madrasaBook} — Oral Practice (30m)`, note: `${day.pass} · ${day.madrasaB}` },
+            { id: `${iso}-dance2`, type: "play", time: fmtRange(b2End, d2End), title: "Dance & Music Break (15m)", note: "Fun movement break between Madrasa book steps." },
+            { id: `${iso}-mb3`, type: "madrasa", time: fmtRange(d2End, b3End), title: `${day.madrasaBook} — Full Book Recap (25m)`, note: `${day.pass} · ${day.madrasaC}` }
+          );
+        }
 
         const madrasaEnd = addMins(maghribStart, -15);
         const madrasaStart = addMins(madrasaEnd, -90);
-        const madrasaLabel =
-          dow === 2 || dow === 4
-            ? `Madrasa Class (1.5h): ${day.madrasa}`
-            : dow === 0
-              ? `Sunday Madrasa Practice (1.5h): ${day.madrasa}`
-              : `Daily Madrasa Rotation (1.5h): ${day.madrasa}`;
+        const afternoonMadrasaTitle =
+          day.mode === "madrasa"
+            ? `Madrasa Class / Rotation (1.5h): ${day.madrasaBook}`
+            : `Madrasa Rotation (1.5h): ${day.madrasaBook}`;
 
         blocks.push(
           { id: `${iso}-asr`, type: "prayer", time: fmtRange(asrStart, addMins(asrStart, 20)), title: "Asr Prayer", note: `Starts 15m after Adaan (${fmt12(day.asrA)}) + 20m buffer.` },
-          { id: `${iso}-madrasa`, type: "madrasa", time: fmtRange(madrasaStart, madrasaEnd), title: madrasaLabel, note: "1.5h rotation/class + 30m Quran after Maghrib = 2h daily Madrasa." },
+          { id: `${iso}-madrasa`, type: "madrasa", time: fmtRange(madrasaStart, madrasaEnd), title: afternoonMadrasaTitle, note: `${day.compulsoryNote ? day.compulsoryNote + " · " : ""}1.5h Madrasa + 30m Quran after Maghrib = 2h daily Madrasa.` },
           { id: `${iso}-dance3`, type: "play", time: fmtRange(madrasaEnd, maghribStart), title: "Pre-Maghrib Dance & Music Break (15m)", note: "Fun movement break right before Maghrib." },
           { id: `${iso}-maghrib`, type: "prayer", time: fmtRange(maghribStart, addMins(maghribStart, 20)), title: "Maghrib Prayer", note: `Starts 5m after Adaan (${fmt12(day.maghribA)}) + 20m buffer.` },
           { id: `${iso}-quran`, type: "madrasa", time: fmtRange(quranStart, quranEnd), title: "Everyday Quran (30m — Right After Maghrib Start)", note: "Starts at Maghrib start time; completes 2h daily Madrasa." },
@@ -622,16 +612,25 @@
           { id: `${iso}-story2`, type: "play", time: fmtRange(addMins(ishaStart, 25), addMins(ishaStart, 45)), title: "Bedtime Storybook Reading (20m)", note: "Calm external storybook reading before sleep." }
         );
 
-        const tags = [day.pass, "30m Hindi Writing", "2h Madrasa", "Malayalam 2nd Lang"];
-        if (day.date === "2026-12-09") tags.unshift("Compulsory ICT");
-        if (day.date === "2026-12-10") tags.unshift("Compulsory Arabic");
-        if (day.date === "2026-12-11") tags.unshift("Compulsory Islamic");
+        const tags = [
+          day.mode === "school" ? "One Full School Chapter Day" : "One Full Madrasa Book Day",
+          day.pass,
+          "30m Hindi Writing",
+          "2h Madrasa"
+        ];
+        if (day.badge) tags.unshift(day.badge);
 
-        return { iso, label: day.label, isRest: false, tags, blocks };
+        return {
+          iso,
+          label: day.label,
+          mode: day.mode,
+          tags,
+          blocks
+        };
       });
     }
 
-    const STORAGE_KEY = "grade1_pt2_fujairah_done_v4";
+    const STORAGE_KEY = "grade1_pt2_fujairah_done_v5";
     const schedule = buildSchedule();
     const daySelect = document.getElementById("daySelect");
     const dayBanner = document.getElementById("dayBanner");
@@ -677,9 +676,16 @@
       const completed = day.blocks.filter((b) => Boolean(doneMap[b.id])).length;
       const pct = total ? Math.round((completed / total) * 100) : 0;
 
+      const subtitle =
+        day.mode === "rest"
+          ? "No-study rest day"
+          : day.mode === "school"
+            ? "School Chapter Day — 1 full school book chapter at a kid-friendly pace"
+            : "Madrasa Book Day — 1 full Madrasa book at a kid-friendly pace";
+
       dayBanner.innerHTML = `
         <div class="day-title">${day.label}</div>
-        <div class="day-meta">${day.isRest ? "No-study rest day" : "Grade 1 PT2 Study Plan (PT2 starts Jan 5, 2027)"}</div>
+        <div class="day-meta">${subtitle}</div>
         <div class="pills">${day.tags.map((t) => `<span class="pill">${t}</span>`).join("")}</div>
         <div class="progress-wrap">
           <span>${completed} / ${total} done (${pct}%)</span>
