@@ -1,4 +1,4 @@
-const CACHE_NAME = "grade1-pt2-timetable-v5";
+const CACHE_NAME = "grade1-pt2-timetable-v8";
 const ASSETS = [
   "./",
   "./index.html",
@@ -36,4 +36,3 @@ self.addEventListener("fetch", (event) => {
     })
   );
 });
-
