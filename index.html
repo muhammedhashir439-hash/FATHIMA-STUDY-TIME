@@ -213,7 +213,7 @@
   <header>
     <div class="top-bar">
       <div>
-        <h1>Grade 1 PT2 Timetable · v9</h1>
+        <h1>Grade 1 PT2 Timetable · v11</h1>
         <div class="sub">Fujairah · Dec 9, 2026 – Jan 3, 2027 (PT2 starts Jan 5)</div>
       </div>
       <div class="controls">
@@ -230,11 +230,11 @@
     <section class="rules-box">
       <strong>Kid-Friendly Schedule Rules:</strong>
       <ul>
-        <li><strong>Madrasa Class Times:</strong> <strong>Tue &amp; Thu 3:30 PM – 6:30 PM</strong> and <strong>Sat 9:00 AM – 11:00 AM</strong>.</li>
-        <li><strong>Madrasa Study vs. School Study:</strong> Madrasa book study (one full Madrasa book in one single block) is different from Madrasa class and different from one full school chapter block—never split into many blocks.</li>
-        <li><strong>Dec 10 Free After Madrasa &amp; No Night Study:</strong> On Dec 10, after Madrasa/Quran, she has full free time with no night study; evenings stay free across the plan.</li>
-        <li><strong>Wake &amp; Ready:</strong> Wake at <strong>11:00 AM</strong>, ready by <strong>11:30 AM</strong> on regular days (Saturday <strong>9:00 AM</strong> Madrasa class intact).</li>
-        <li><strong>Daily 30m Hindi Writing &amp; Everyday Quran:</strong> 30m Hindi writing daily + 30m Everyday Quran starting right when <strong>Maghrib</strong> begins.</li>
+        <li><strong>Strict Madrasa Class Hours:</strong> <strong>Tue &amp; Thu 3:30 PM – 6:30 PM</strong> in one unbroken block; <strong>Sat 9:00 AM – 11:00 AM</strong>.</li>
+        <li><strong>Maghrib After Madrasa:</strong> On Madrasa class days (Tue &amp; Thu), she prays <strong>Maghrib after coming from Madrasa</strong> (starting after 6:30 PM), with zero overlapping blocks.</li>
+        <li><strong>Only Dec 10 Free After Madrasa:</strong> Dec 10 is free after Madrasa with no night study; on other study days she can study.</li>
+        <li><strong>One Chapter / Book Together:</strong> One single block per chapter or Madrasa book—never split into multiple blocks.</li>
+        <li><strong>Wake &amp; Ready:</strong> Wake at <strong>11:00 AM</strong>, ready by <strong>11:30 AM</strong> on regular days (Saturday 9:00 AM Madrasa class intact).</li>
         <li><strong>Fujairah Prayer Starts:</strong> <strong>+15m</strong> after Adaan for Dhuhr, Asr, and Isha; <strong>+5m</strong> after Adaan for Maghrib (with a 20m buffer).</li>
         <li><strong>Rest Days:</strong> Full no-study rest on <strong>Dec 18</strong> and <strong>Jan 2</strong>.</li>
       </ul>
@@ -249,7 +249,6 @@
         hindi: "Hindi Writing (30m): Vowels अ, आ, इ, ई tracing & neat strokes",
         singleStudyTitle: "School Chapter Study — Full ICT Chapter 1 Together (60m): Parts of a Computer",
         singleStudyNote: "One single school chapter block: monitor, keyboard, mouse & CPU.",
-        madrasaBook: "Fiqh Book",
         freeAfterMadrasa: false
       },
       {
@@ -258,7 +257,6 @@
         hindi: "Hindi Writing (30m): Vowels उ, ऊ, ऋ, ए, ऐ practice rows",
         singleStudyTitle: "Madrasa Book Study — Full Duroos Book Together (60m)",
         singleStudyNote: "Separate Madrasa book study block (full Duroos book in one block) + Arabic check.",
-        madrasaBook: "Duroos Book",
         freeAfterMadrasa: true
       },
       {
@@ -267,7 +265,6 @@
         hindi: "Hindi Writing (30m): Vowels ओ, औ, अं, अः & stroke polish",
         singleStudyTitle: "School Chapter Study — Full Islamic Chapter 1 Together (60m): Manners, Duas & Kindness",
         singleStudyNote: "One single school chapter block: Salam, Bismillah & sharing.",
-        madrasaBook: "Aqeedah Book",
         freeAfterMadrasa: false
       },
       {
@@ -275,8 +272,7 @@
         dhuhrA: "12:13", asrA: "15:06", maghribA: "17:30", ishaA: "18:49",
         hindi: "Hindi Writing (30m): Consonant group क, ख, ग, घ, ङ writing",
         singleStudyTitle: "Madrasa Book Study — Full Aqeedah Book Together (60m)",
-        singleStudyNote: "Separate Madrasa book study block for the full Aqeedah book after morning Madrasa class.",
-        madrasaBook: "Aqeedah Book",
+        singleStudyNote: "Separate Madrasa book study block for the full Aqeedah book.",
         freeAfterMadrasa: false
       },
       {
@@ -285,7 +281,6 @@
         hindi: "Hindi Writing (30m): Consonant group च, छ, ज, झ, ञ writing",
         singleStudyTitle: "School Chapter Study — Full Maths Chapter 1 Together (60m): Counting & Numbers 1–50",
         singleStudyNote: "One single Maths chapter block—never split into many blocks.",
-        madrasaBook: "Lisan Book",
         freeAfterMadrasa: false
       },
       {
@@ -294,7 +289,6 @@
         hindi: "Hindi Writing (30m): Consonant group ट, ठ, ड, ढ, ण writing",
         singleStudyTitle: "Madrasa Book Study — Full Lisan Book Together (60m)",
         singleStudyNote: "Separate Madrasa book study block for the full Lisan book together.",
-        madrasaBook: "Lisan Book",
         freeAfterMadrasa: false
       },
       {
@@ -302,8 +296,7 @@
         dhuhrA: "12:14", asrA: "15:07", maghribA: "17:31", ishaA: "18:50",
         hindi: "Hindi Writing (30m): Consonant group त, थ, द, ध, न writing",
         singleStudyTitle: "School Chapter Study — Full English Chapter 1 Together (60m): Phonics, Sight Words & Nouns",
-        singleStudyNote: "One single English chapter block before Tuesday Madrasa class (3:30–6:30 PM).",
-        madrasaBook: "Fiqh Book",
+        singleStudyNote: "One single English chapter block.",
         freeAfterMadrasa: false
       },
       {
@@ -312,7 +305,6 @@
         hindi: "Hindi Writing (30m): Consonant group प, फ, ब, भ, म writing",
         singleStudyTitle: "Madrasa Book Study — Full Fiqh Book Together (60m)",
         singleStudyNote: "Separate Madrasa book study block for the full Fiqh book together.",
-        madrasaBook: "Fiqh Book",
         freeAfterMadrasa: false
       },
       {
@@ -320,15 +312,13 @@
         dhuhrA: "12:15", asrA: "15:08", maghribA: "17:32", ishaA: "18:51",
         hindi: "Hindi Writing (30m): Consonant group य, र, ल, व, श, ष, स, ह writing",
         singleStudyTitle: "School Chapter Study — Full EVS & Malayalam Chapter 1 Together (60m)",
-        singleStudyNote: "One single chapter block before Thursday Madrasa class (3:30–6:30 PM).",
-        madrasaBook: "Duroos Book",
+        singleStudyNote: "One single chapter block including Malayalam 2nd language.",
         freeAfterMadrasa: false
       },
       {
         date: "2026-12-18", label: "Fri, Dec 18", mode: "rest", pass: "Rest Day",
         dhuhrA: "12:16", asrA: "15:09", maghribA: "17:32", ishaA: "18:51",
-        madrasaBook: "Rest Day",
-        freeAfterMadrasa: true
+        freeAfterMadrasa: false
       },
       {
         date: "2026-12-19", label: "Sat, Dec 19", mode: "madrasa-study", pass: "Pass 2",
@@ -336,7 +326,6 @@
         hindi: "Hindi Writing (30m): Two-letter & three-letter Hindi words",
         singleStudyTitle: "Madrasa Book Study — Full Duroos Book Together (Pass 2, 60m)",
         singleStudyNote: "Separate Madrasa book study block for Pass 2 of the Duroos book.",
-        madrasaBook: "Duroos Book",
         freeAfterMadrasa: false
       },
       {
@@ -345,7 +334,6 @@
         hindi: "Hindi Writing (30m): Four-letter Hindi words & neat spacing",
         singleStudyTitle: "School Chapter Study — Full Maths Chapter 2 Together (Pass 2, 60m): Add & Subtract ≤20",
         singleStudyNote: "One single Maths chapter block—never split.",
-        madrasaBook: "Aqeedah Book",
         freeAfterMadrasa: false
       },
       {
@@ -354,7 +342,6 @@
         hindi: "Hindi Writing (30m): Aa (आ) matra words & neat line writing",
         singleStudyTitle: "Madrasa Book Study — Full Aqeedah Book Together (Pass 2, 60m)",
         singleStudyNote: "Separate Madrasa book study block for Pass 2 of the Aqeedah book.",
-        madrasaBook: "Aqeedah Book",
         freeAfterMadrasa: false
       },
       {
@@ -362,8 +349,7 @@
         dhuhrA: "12:17", asrA: "15:11", maghribA: "17:34", ishaA: "18:53",
         hindi: "Hindi Writing (30m): I (इ) & Ee (ई) matra words writing",
         singleStudyTitle: "School Chapter Study — Full English Chapter 2 Together (Pass 2, 60m)",
-        singleStudyNote: "One single English chapter block before Tuesday Madrasa class (3:30–6:30 PM).",
-        madrasaBook: "Lisan Book",
+        singleStudyNote: "One single English chapter block.",
         freeAfterMadrasa: false
       },
       {
@@ -372,7 +358,6 @@
         hindi: "Hindi Writing (30m): U (उ) & Oo (ऊ) matra words writing",
         singleStudyTitle: "Madrasa Book Study — Full Lisan Book Together (Pass 2, 60m)",
         singleStudyNote: "Separate Madrasa book study block for Pass 2 of the Lisan book.",
-        madrasaBook: "Lisan Book",
         freeAfterMadrasa: false
       },
       {
@@ -380,8 +365,7 @@
         dhuhrA: "12:18", asrA: "15:12", maghribA: "17:35", ishaA: "18:54",
         hindi: "Hindi Writing (30m): E (ए) & Ai (ऐ) matra words writing",
         singleStudyTitle: "School Chapter Study — Full EVS & Malayalam Chapter 2 Together (Pass 2, 60m)",
-        singleStudyNote: "One single chapter block before Thursday Madrasa class (3:30–6:30 PM).",
-        madrasaBook: "Fiqh Book",
+        singleStudyNote: "One single chapter block including Malayalam 2nd language.",
         freeAfterMadrasa: false
       },
       {
@@ -390,7 +374,6 @@
         hindi: "Hindi Writing (30m): O (ओ) & Au (औ) matra words writing",
         singleStudyTitle: "Madrasa Book Study — Full Fiqh Book Together (Pass 2, 60m)",
         singleStudyNote: "Separate Madrasa book study block for Pass 2 of the Fiqh book.",
-        madrasaBook: "Fiqh Book",
         freeAfterMadrasa: false
       },
       {
@@ -398,8 +381,7 @@
         dhuhrA: "12:19", asrA: "15:13", maghribA: "17:36", ishaA: "18:55",
         hindi: "Hindi Writing (30m): Anusvaar / Chandrabindu / Visarga word practice",
         singleStudyTitle: "School Chapter Study — Full Maths Chapter 3 Together (60m): Shapes, Patterns, Tens & Ones",
-        singleStudyNote: "One single Maths chapter block after Saturday Madrasa class (9–11 AM).",
-        madrasaBook: "Duroos Book",
+        singleStudyNote: "One single Maths chapter block—never split.",
         freeAfterMadrasa: false
       },
       {
@@ -408,7 +390,6 @@
         hindi: "Hindi Writing (30m): Neat Hindi words & short phrases writing",
         singleStudyTitle: "Madrasa Book Study — Full Duroos Book Together (Pass 3, 60m)",
         singleStudyNote: "Separate Madrasa book study block for Pass 3 of the Duroos book.",
-        madrasaBook: "Duroos Book",
         freeAfterMadrasa: false
       },
       {
@@ -417,7 +398,6 @@
         hindi: "Hindi Writing (30m): Hindi word spelling & neatness check",
         singleStudyTitle: "School Chapter Study — Full English Chapter 3 Together (Pass 3, 60m)",
         singleStudyNote: "One single English chapter block.",
-        madrasaBook: "Aqeedah Book",
         freeAfterMadrasa: false
       },
       {
@@ -425,8 +405,7 @@
         dhuhrA: "12:21", asrA: "15:15", maghribA: "17:38", ishaA: "18:57",
         hindi: "Hindi Writing (30m): Short 2-word Hindi phrases writing",
         singleStudyTitle: "Madrasa Book Study — Full Aqeedah Book Together (Pass 3, 60m)",
-        singleStudyNote: "Separate Madrasa book study block before Tuesday Madrasa class (3:30–6:30 PM).",
-        madrasaBook: "Aqeedah Book",
+        singleStudyNote: "Separate Madrasa book study block for Pass 3 of the Aqeedah book.",
         freeAfterMadrasa: false
       },
       {
@@ -435,7 +414,6 @@
         hindi: "Hindi Writing (30m): Hindi handwriting polish & favorite words",
         singleStudyTitle: "School Chapter Study — Full EVS & Malayalam Chapter 3 Together (Pass 3, 60m)",
         singleStudyNote: "One single chapter block including Malayalam 2nd language.",
-        madrasaBook: "Lisan Book",
         freeAfterMadrasa: false
       },
       {
@@ -443,8 +421,7 @@
         dhuhrA: "12:22", asrA: "15:16", maghribA: "17:39", ishaA: "18:58",
         hindi: "Hindi Writing (30m): Neat Hindi word & letter review writing",
         singleStudyTitle: "Madrasa Book Study — Full Lisan Book Together (Pass 3, 60m)",
-        singleStudyNote: "Separate Madrasa book study block before Thursday Madrasa class (3:30–6:30 PM).",
-        madrasaBook: "Lisan Book",
+        singleStudyNote: "Separate Madrasa book study block for Pass 3 of the Lisan book.",
         freeAfterMadrasa: false
       },
       {
@@ -453,14 +430,12 @@
         hindi: "Hindi Writing (30m): New Year neat Hindi writing practice",
         singleStudyTitle: "School Chapter Study — Full Maths Chapter 4 Together (Pass 3, 60m): Word Problems",
         singleStudyNote: "One single Maths chapter block—never split.",
-        madrasaBook: "Fiqh Book",
         freeAfterMadrasa: false
       },
       {
         date: "2027-01-02", label: "Sat, Jan 2", mode: "rest", pass: "Rest Day",
         dhuhrA: "12:21", asrA: "15:18", maghribA: "17:40", ishaA: "18:59",
-        madrasaBook: "Rest Day",
-        freeAfterMadrasa: true
+        freeAfterMadrasa: false
       },
       {
         date: "2027-01-03", label: "Sun, Jan 3", mode: "madrasa-study", pass: "Pass 3",
@@ -468,7 +443,6 @@
         hindi: "Hindi Writing (30m): Calm final Hindi writing practice",
         singleStudyTitle: "Madrasa Book Study — Full Fiqh Book Together (Pass 3, 60m)",
         singleStudyNote: "Separate Madrasa book study block ahead of PT2.",
-        madrasaBook: "Fiqh Book",
         freeAfterMadrasa: false
       }
     ];
@@ -501,32 +475,35 @@
         const iso = day.date;
 
         const dhuhrStart = addMins(day.dhuhrA, 15);
+        const dhuhrEnd = addMins(dhuhrStart, 20);
         const asrStart = addMins(day.asrA, 15);
+        const asrEnd = addMins(asrStart, 20);
         const maghribStart = addMins(day.maghribA, 5);
+        const maghribEnd = addMins(maghribStart, 20);
         const ishaStart = addMins(day.ishaA, 15);
-        const quranStart = maghribStart;
-        const quranEnd = addMins(quranStart, 30);
+        const ishaEnd = addMins(ishaStart, 20);
 
         const blocks = [];
 
         if (day.mode === "rest") {
+          const quranStart = maghribEnd;
+          const quranEnd = addMins(quranStart, 30);
           blocks.push(
             { id: `${iso}-wake`, type: "rest", time: fmtRange("11:00", "11:30"), title: "Wake Up (11:00 AM) & Ready by 11:30 AM", note: "No-study rest day — slow morning & easy start." },
-            { id: `${iso}-dance1`, type: "play", time: fmtRange("11:30", "12:15"), title: "Dance & Music Break (45m)", note: "Fun songs, dancing & stretching — zero PT2 study today." },
-            { id: `${iso}-story1`, type: "play", time: fmtRange("12:15", dhuhrStart), title: "External Storybook Reading", note: "Relaxing story time before Dhuhr." },
-            { id: `${iso}-dhuhr`, type: "prayer", time: fmtRange(dhuhrStart, addMins(dhuhrStart, 20)), title: "Dhuhr Prayer", note: `Starts 15m after Adaan (${fmt12(day.dhuhrA)}) + 20m buffer.` },
-            { id: `${iso}-play2`, type: "play", time: fmtRange("14:00", asrStart), title: "Dance, Music & Storybook Break", note: "Playful afternoon rest-day break." },
-            { id: `${iso}-asr`, type: "prayer", time: fmtRange(asrStart, addMins(asrStart, 20)), title: "Asr Prayer", note: `Starts 15m after Adaan (${fmt12(day.asrA)}) + 20m buffer.` },
-            { id: `${iso}-maghrib`, type: "prayer", time: fmtRange(maghribStart, addMins(maghribStart, 20)), title: "Maghrib Prayer", note: `Starts 5m after Adaan (${fmt12(day.maghribA)}) + 20m buffer.` },
-            { id: `${iso}-quran`, type: "madrasa-class", time: fmtRange(quranStart, quranEnd), title: "Everyday Quran (30m — Right After Maghrib Start)", note: "Starts at Maghrib start time." },
-            { id: `${iso}-isha`, type: "prayer", time: fmtRange(ishaStart, addMins(ishaStart, 20)), title: "Isha Prayer", note: `Starts 15m after Adaan (${fmt12(day.ishaA)}) + 20m buffer.` },
-            { id: `${iso}-evening-free`, type: "rest", time: fmtRange(addMins(ishaStart, 20), "22:00"), title: "Evening Full Free Time · No Night Study", note: "Completely free evening & night to relax and unwind." }
+            { id: `${iso}-dance1`, type: "play", time: fmtRange("11:30", dhuhrStart), title: "Dance, Music & Storybook Break", note: "Fun songs, dancing & storybooks — zero PT2 study today." },
+            { id: `${iso}-dhuhr`, type: "prayer", time: fmtRange(dhuhrStart, dhuhrEnd), title: "Dhuhr Prayer", note: `Starts 15m after Adaan (${fmt12(day.dhuhrA)}) + 20m buffer.` },
+            { id: `${iso}-play2`, type: "play", time: fmtRange(dhuhrEnd, asrStart), title: "Afternoon Play & Story Break", note: "Relaxing afternoon break." },
+            { id: `${iso}-asr`, type: "prayer", time: fmtRange(asrStart, asrEnd), title: "Asr Prayer", note: `Starts 15m after Adaan (${fmt12(day.asrA)}) + 20m buffer.` },
+            { id: `${iso}-story2`, type: "play", time: fmtRange(asrEnd, maghribStart), title: "Evening Storybook & Play", note: "Calm pre-Maghrib break." },
+            { id: `${iso}-maghrib`, type: "prayer", time: fmtRange(maghribStart, maghribEnd), title: "Maghrib Prayer", note: `Starts 5m after Adaan (${fmt12(day.maghribA)}) + 20m buffer.` },
+            { id: `${iso}-quran`, type: "madrasa-class", time: fmtRange(quranStart, quranEnd), title: "Everyday Quran (30m)", note: "30m Everyday Quran after Maghrib window." },
+            { id: `${iso}-isha`, type: "prayer", time: fmtRange(ishaStart, ishaEnd), title: "Isha Prayer", note: `Starts 15m after Adaan (${fmt12(day.ishaA)}) + 20m buffer.` }
           );
           return {
             iso,
             label: day.label,
             mode: "rest",
-            tags: ["No-Study Rest Day", "Evening Full Free", "No Night Study"],
+            tags: ["No-Study Rest Day", "Zero Overlaps"],
             blocks
           };
         }
@@ -548,10 +525,10 @@
         blocks.push(
           { id: `${iso}-hindi`, type: "hindi", time: fmtRange("11:30", "12:00"), title: day.hindi, note: "Daily 30-minute Hindi writing practice." },
           { id: `${iso}-dance1`, type: "play", time: fmtRange("12:00", dhuhrStart), title: "Dance & Music Break", note: "Dance to songs, stretch & get ready for Dhuhr." },
-          { id: `${iso}-dhuhr`, type: "prayer", time: fmtRange(dhuhrStart, addMins(dhuhrStart, 20)), title: "Dhuhr Prayer", note: `Starts 15m after Adaan (${fmt12(day.dhuhrA)}) + 20m buffer.` }
+          { id: `${iso}-dhuhr`, type: "prayer", time: fmtRange(dhuhrStart, dhuhrEnd), title: "Dhuhr Prayer", note: `Starts 15m after Adaan (${fmt12(day.dhuhrA)}) + 20m buffer.` }
         );
 
-        const studyStart = addMins(dhuhrStart, 25);
+        const studyStart = addMins(dhuhrEnd, 5);
         const studyEnd = addMins(studyStart, 60);
         const storyEnd = addMins(studyEnd, 20);
 
@@ -572,62 +549,82 @@
           }
         );
 
-        blocks.push(
-          { id: `${iso}-asr`, type: "prayer", time: fmtRange(asrStart, addMins(asrStart, 20)), title: "Asr Prayer", note: `Starts 15m after Adaan (${fmt12(day.asrA)}) + 20m buffer.` }
-        );
-
         if (isTueThuClass) {
-          // Tuesday & Thursday Madrasa class: 3:30 PM – 6:30 PM
+          // Strict unbroken 3:30 PM – 6:30 PM Madrasa class; Maghrib prayed AFTER coming from Madrasa
+          if (toMins(storyEnd) < toMins("15:30")) {
+            blocks.push({
+              id: `${iso}-pre-tue-thu`,
+              type: "play",
+              time: fmtRange(storyEnd, "15:30"),
+              title: "Dance, Music & Snack Break",
+              note: "Break before Tuesday/Thursday Madrasa class."
+            });
+          }
           blocks.push(
-            { id: `${iso}-tue-thu-madrasa-class`, type: "madrasa-class", time: fmtRange("15:30", "18:30"), title: "Madrasa Class (3:30 PM – 6:30 PM)", note: "Regular Tue/Thu Madrasa class (separate from Madrasa book study)." }
+            { id: `${iso}-tue-thu-madrasa`, type: "madrasa-class", time: fmtRange("15:30", "18:30"), title: "Madrasa Class (Strictly 3:30 PM – 6:30 PM)", note: "Unbroken Tue/Thu Madrasa class (separate from Madrasa book study)." }
           );
-          if (toMins(maghribStart) >= toMins("15:30") && toMins(maghribStart) <= toMins("18:30")) {
-            blocks.push(
-              { id: `${iso}-maghrib`, type: "prayer", time: fmtRange(maghribStart, addMins(maghribStart, 20)), title: "Maghrib Prayer", note: `Starts 5m after Adaan (${fmt12(day.maghribA)}) + 20m buffer.` },
-              { id: `${iso}-quran`, type: "madrasa-class", time: fmtRange(quranStart, quranEnd), title: "Everyday Quran (30m — Right After Maghrib Start)", note: "Starts at Maghrib start time." }
-            );
+
+          // Maghrib prayed after coming home from Madrasa at 6:30 PM
+          const postMdrsMaghribStart = "18:30";
+          const postMdrsMaghribEnd = addMins(postMdrsMaghribStart, 20);
+          const postMdrsQuranStart = postMdrsMaghribEnd;
+          const postMdrsQuranEnd = addMins(postMdrsQuranStart, 30);
+
+          blocks.push(
+            { id: `${iso}-maghrib-after-mdrs`, type: "prayer", time: fmtRange(postMdrsMaghribStart, postMdrsMaghribEnd), title: "Maghrib Prayer (After Coming From Madrasa)", note: `Prayed right after returning from Madrasa at 6:30 PM (Adaan ${fmt12(day.maghribA)}) + 20m buffer.` },
+            { id: `${iso}-quran-after-mdrs`, type: "madrasa-class", time: fmtRange(postMdrsQuranStart, postMdrsQuranEnd), title: "Everyday Quran (30m)", note: "30m Everyday Quran after returning & praying Maghrib." }
+          );
+
+          const nextSlotStart = postMdrsQuranEnd;
+          if (day.freeAfterMadrasa) {
+            blocks.push({
+              id: `${iso}-dec10-free`,
+              type: "rest",
+              time: fmtRange(nextSlotStart, "22:00"),
+              title: "Full Free Time After Madrasa · No Night Study",
+              note: "Dec 10 free after Madrasa & Maghrib/Quran—no night study."
+            });
           } else {
-            blocks.push(
-              { id: `${iso}-maghrib`, type: "prayer", time: fmtRange(maghribStart, addMins(maghribStart, 20)), title: "Maghrib Prayer", note: `Starts 5m after Adaan (${fmt12(day.maghribA)}) + 20m buffer.` },
-              { id: `${iso}-quran`, type: "madrasa-class", time: fmtRange(quranStart, quranEnd), title: "Everyday Quran (30m — Right After Maghrib Start)", note: "Starts at Maghrib start time." }
-            );
+            if (toMins(ishaStart) >= toMins(nextSlotStart)) {
+              if (toMins(ishaStart) > toMins(nextSlotStart)) {
+                blocks.push({
+                  id: `${iso}-post-quran-play`,
+                  type: "play",
+                  time: fmtRange(nextSlotStart, ishaStart),
+                  title: "Evening Break & Snack",
+                  note: "Relax after Madrasa, Maghrib & Quran before Isha."
+                });
+              }
+              blocks.push(
+                { id: `${iso}-isha`, type: "prayer", time: fmtRange(ishaStart, ishaEnd), title: "Isha Prayer", note: `Starts 15m after Adaan (${fmt12(day.ishaA)}) + 20m buffer.` },
+                { id: `${iso}-evening-study`, type: "play", time: fmtRange(ishaEnd, addMins(ishaEnd, 30)), title: "Light Evening Review or Storybook (30m)", note: "Optional light review or bedtime storybook after Isha." }
+              );
+            } else {
+              blocks.push(
+                { id: `${iso}-isha-late`, type: "prayer", time: fmtRange(nextSlotStart, addMins(nextSlotStart, 20)), title: "Isha Prayer", note: `After Madrasa & Maghrib/Quran (Adaan ${fmt12(day.ishaA)}) + 20m buffer.` }
+              );
+            }
           }
         } else {
+          const quranStart = maghribEnd;
+          const quranEnd = addMins(quranStart, 30);
+
           blocks.push(
             { id: `${iso}-dance2`, type: "play", time: fmtRange(storyEnd, asrStart), title: "Dance & Music Break", note: "Fun movement & music break before Asr." },
-            { id: `${iso}-maghrib`, type: "prayer", time: fmtRange(maghribStart, addMins(maghribStart, 20)), title: "Maghrib Prayer", note: `Starts 5m after Adaan (${fmt12(day.maghribA)}) + 20m buffer.` },
-            { id: `${iso}-quran`, type: "madrasa-class", time: fmtRange(quranStart, quranEnd), title: "Everyday Quran (30m — Right After Maghrib Start)", note: "Starts at Maghrib start time." }
+            { id: `${iso}-asr`, type: "prayer", time: fmtRange(asrStart, asrEnd), title: "Asr Prayer", note: `Starts 15m after Adaan (${fmt12(day.asrA)}) + 20m buffer.` },
+            { id: `${iso}-story2`, type: "play", time: fmtRange(asrEnd, maghribStart), title: "Afternoon Play & Storybook", note: "Relaxing time before Maghrib." },
+            { id: `${iso}-maghrib`, type: "prayer", time: fmtRange(maghribStart, maghribEnd), title: "Maghrib Prayer", note: `Starts 5m after Adaan (${fmt12(day.maghribA)}) + 20m buffer.` },
+            { id: `${iso}-quran`, type: "madrasa-class", time: fmtRange(quranStart, quranEnd), title: "Everyday Quran (30m)", note: "30m Everyday Quran after Maghrib window." },
+            { id: `${iso}-isha`, type: "prayer", time: fmtRange(ishaStart, ishaEnd), title: "Isha Prayer", note: `Starts 15m after Adaan (${fmt12(day.ishaA)}) + 20m buffer.` },
+            { id: `${iso}-evening-study`, type: "play", time: fmtRange(ishaEnd, addMins(ishaEnd, 30)), title: "Light Evening Review or Storybook (30m)", note: "Optional light review or bedtime storybook after Isha." }
           );
-        }
-
-        blocks.push(
-          { id: `${iso}-isha`, type: "prayer", time: fmtRange(ishaStart, addMins(ishaStart, 20)), title: "Isha Prayer", note: `Starts 15m after Adaan (${fmt12(day.ishaA)}) + 20m buffer.` }
-        );
-
-        if (day.freeAfterMadrasa) {
-          const afterTime = isTueThuClass ? "18:30" : quranEnd;
-          blocks.push({
-            id: `${iso}-dec10-free`,
-            type: "rest",
-            time: fmtRange(afterTime, "22:00"),
-            title: "Full Free Time After Madrasa · No Night Study",
-            note: "After Madrasa & Quran, her evening and night are full free—no night study."
-          });
-        } else {
-          blocks.push({
-            id: `${iso}-evening-free`,
-            type: "rest",
-            time: fmtRange(addMins(ishaStart, 20), "22:00"),
-            title: "Evening Full Free Time · No Night Study",
-            note: "Evening & night are completely free—no night study."
-          });
         }
 
         const tags = [
-          day.mode === "school" ? "1 School Chapter Block" : "1 Madrasa Book Study Block",
-          isSatClass ? "Sat Madrasa 9–11 AM" : isTueThuClass ? "Tue/Thu Madrasa 3:30–6:30 PM" : "No Madrasa Class Today",
-          day.freeAfterMadrasa ? "Full Free After Madrasa" : "Evening Full Free",
-          "No Night Study"
+          "Zero Overlaps",
+          "1 Block Per Chapter",
+          isSatClass ? "Sat Madrasa 9–11 AM" : isTueThuClass ? "Madrasa 3:30–6:30 PM · Maghrib After" : "30m Hindi Writing",
+          day.freeAfterMadrasa ? "Dec 10 Free After Madrasa · No Night Study" : "Study Day"
         ];
         if (day.badge) tags.unshift(day.badge);
 
@@ -641,7 +638,7 @@
       });
     }
 
-    const STORAGE_KEY = "grade1_pt2_fujairah_done_v9";
+    const STORAGE_KEY = "grade1_pt2_fujairah_done_v11";
     const schedule = buildSchedule();
     const daySelect = document.getElementById("daySelect");
     const dayBanner = document.getElementById("dayBanner");
@@ -689,12 +686,12 @@
 
       const subtitle =
         day.mode === "rest"
-          ? "No-study rest day · Full free evening & no night study"
+          ? "No-study rest day · Zero overlapping blocks"
           : day.iso === "2026-12-10"
-            ? "Madrasa Book Study + Tue/Thu Madrasa 3:30–6:30 PM · Full free after Madrasa · No night study"
+            ? "Madrasa 3:30–6:30 PM · Maghrib after Madrasa · Dec 10 free after Madrasa · No night study"
             : day.mode === "school"
-              ? "School Chapter Study (1 block) · Separate from Madrasa class & book study · No night study"
-              : "Madrasa Book Study (1 block) · Separate from Madrasa class · No night study";
+              ? "School Chapter Study (1 block) · Study day · Zero overlapping blocks"
+              : "Madrasa Book Study (1 block) · Study day · Zero overlapping blocks";
 
       dayBanner.innerHTML = `
         <div class="day-title">${day.label}</div>
