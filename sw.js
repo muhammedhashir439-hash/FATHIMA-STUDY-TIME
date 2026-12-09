@@ -1,4 +1,4 @@
-const CACHE_NAME = "grade1-pt2-timetable-v2";
+const CACHE_NAME = "grade1-pt2-timetable-v3";
 const ASSETS = [
   "./",
   "./index.html",
