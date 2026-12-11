@@ -151,7 +151,7 @@
     .card.school { background: var(--school); border-color: var(--school-border); }
     .card.madrasa { background: var(--madrasa); border-color: var(--madrasa-border); }
     .card.rest { background: var(--rest); border-color: var(--rest-border); }
-    .card.done { background: var(--done-bg); opacity: 0.72; }
+    .card.done { background: var(--done-bg); opacity: 0.78; }
     .card.done .card-title { text-decoration: line-through; }
 
     .card-top {
@@ -201,7 +201,7 @@
       font-weight: 600;
       padding: 6px 10px;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       border: 1px solid #9bb7f5;
       color: #1e3a8a;
     }
@@ -212,19 +212,45 @@
       margin-left: 40px;
       padding: 12px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.95);
       border: 1px solid #cbd5e1;
     }
 
     .ext-panel.open { display: block; }
 
-    .chapter-list {
-      margin: 6px 0 10px;
-      padding-left: 18px;
+    .chapter-checklist {
+      list-style: none;
+      margin: 4px 0 10px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .chapter-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      cursor: pointer;
       font-size: 0.9rem;
     }
 
-    .chapter-list li { margin-bottom: 4px; }
+    .chapter-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+      accent-color: #16a34a;
+      cursor: pointer;
+    }
+
+    .chapter-item.ch-done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
 
     .ext-edit-row {
       display: flex;
@@ -263,7 +289,7 @@
   <header>
     <div class="top-bar">
       <div>
-        <h1>Grade 1 PT2 Checklist · v12</h1>
+        <h1>Grade 1 PT2 Checklist · v13</h1>
         <div class="sub">Dec 11, 2026 – Jan 3, 2027 · 3 Full Passes · Malayalam Only</div>
       </div>
       <div class="controls">
@@ -281,7 +307,7 @@
       <strong>Daily Study Checklist Rules:</strong>
       <ul>
         <li><strong>One School Subject + One Madrasa Book Per Day:</strong> Simple daily checklist with no clock times.</li>
-        <li><strong>School Chapters Extension:</strong> Tap <em>Chapters &amp; Topics (PDF Extension)</em> on any school subject card to view, add, or edit chapters/PDF topics.</li>
+        <li><strong>PT2 Portion Chapters &amp; Checkboxes:</strong> Expand <em>Chapters &amp; Topics</em> on any school subject card to check off each chapter/topic from the PT2 portion sheet or add extra notes.</li>
         <li><strong>Alternating Madrasa Books:</strong> Switches cleanly day by day across Aqeedah, Lisan, Fiqh, and Duroos.</li>
         <li><strong>Malayalam Only &amp; 3 Full Passes:</strong> Covers all subjects across 3 passes from Dec 11, 2026 to Jan 3, 2027, with full rest days on <strong>Dec 18</strong> and <strong>Jan 2</strong>.</li>
       </ul>
@@ -291,39 +317,47 @@
   <script>
     const SUBJECT_CHAPTERS = {
       ICT: [
-        "Chapter 1: Parts of a Computer (PDF topic placeholder)",
-        "Chapter 2: Keyboard & Mouse (PDF topic placeholder)",
-        "Chapter 3: Uses of Computers (PDF topic placeholder)"
+        "Module 4: Tux Paint"
       ],
       Arabic: [
-        "Chapter 1: Arabic Letters & Sounds (PDF topic placeholder)",
-        "Chapter 2: Harakat / Vowels (PDF topic placeholder)",
-        "Chapter 3: Simple Words & Reading (PDF topic placeholder)"
+        "Arabic letters FAA to YAA with position (ف ق ك ل م ن ه و ي)",
+        "Short vowel for each letter",
+        "Connect the picture with corresponding letter (refer to PPT, Revision notes and Resource folder)",
+        "Chapter 1: GREETINGS (التحية) - New words, Join the letters"
       ],
       Islamic: [
-        "Chapter 1: Manners & Kindness (PDF topic placeholder)",
-        "Chapter 2: Daily Duas (PDF topic placeholder)",
-        "Chapter 3: Good Habits (PDF topic placeholder)"
+        "Unit 4 L 1: Surah An Nas",
+        "Unit 4 L 3: My Prayer Is the Light of My Life",
+        "Moral Science - L 6: Rukki's Room",
+        "Moral Science - L7: How Shaun Saved The Day"
       ],
       Malayalam: [
-        "Chapter 1: Swaram & Vyanjanam (PDF topic placeholder)",
-        "Chapter 2: Chihnam / Vowels (PDF topic placeholder)",
-        "Chapter 3: Words & Simple Reading (PDF topic placeholder)"
+        "വ്യഞ്ജനാക്ഷരങ്ങൾ - ച, ഛ, ജ, ഝ, ഞ",
+        "Faint/garbled characters on sheet [check PDF]",
+        "കൂട്ടക്ഷരങ്ങൾ - ച്ച, ജ്ജ, ഞ്ഞ, ട്ട, ണ്ണ, ദ്ധ",
+        "അക്ഷരങ്ങളും വാക്കുകളും"
       ],
       Maths: [
-        "Chapter 1: Counting & Numbers (PDF topic placeholder)",
-        "Chapter 2: Addition & Subtraction (PDF topic placeholder)",
-        "Chapter 3: Shapes, Patterns & Place Value (PDF topic placeholder)"
+        "Ch 6: Numbers from 21 to 100",
+        "Ch 7: Addition and Subtraction up to 99 (Page no. 75 to 77)"
       ],
       English: [
-        "Chapter 1: Phonics & Sight Words (PDF topic placeholder)",
-        "Chapter 2: Nouns, Verbs & Adjectives (PDF topic placeholder)",
-        "Chapter 3: Sentences & Punctuation (PDF topic placeholder)"
+        "L-4 The Rabbit and the Turtle",
+        "L-7 The New Watchman",
+        "L-8 Thank You",
+        "Poem - Save Each Drop",
+        "Rhyming Words",
+        "Opposite Words",
+        "Animal and their babies",
+        "Pronouns - He, She, It, They"
       ],
       EVS: [
-        "Chapter 1: My Body & Family (PDF topic placeholder)",
-        "Chapter 2: Plants & Animals (PDF topic placeholder)",
-        "Chapter 3: Helpers, Weather & Safety (PDF topic placeholder)"
+        "L 8: We need a house",
+        "L 9: Our home",
+        "L 12: Animal world",
+        "L 13: Food and homes of animals",
+        "MSCS-UAE SST - Unit 6 Lesson 1 My UAE",
+        "MSCS-UAE SST - Unit 6 Lesson 2 Symbols of the UAE"
       ]
     };
 
@@ -354,9 +388,10 @@
       { date: "2027-01-03", label: "Sun, Jan 3", pass: "Pass 3", schoolSubject: "Malayalam", madrasaBook: "Lisan Book", finalCheck: true }
     ];
 
-    const DONE_KEY = "grade1_pt2_checklist_done_v12";
-    const EXT_KEY = "grade1_pt2_chapters_ext_v12";
-    const OPEN_KEY = "grade1_pt2_ext_open_v12";
+    const DONE_KEY = "grade1_pt2_checklist_done_v13";
+    const CH_DONE_KEY = "grade1_pt2_chapter_done_v13";
+    const EXT_KEY = "grade1_pt2_chapters_ext_v13";
+    const OPEN_KEY = "grade1_pt2_ext_open_v13";
 
     const daySelect = document.getElementById("daySelect");
     const dayBanner = document.getElementById("dayBanner");
@@ -379,6 +414,7 @@
     }
 
     let doneMap = loadJson(DONE_KEY, {});
+    let chapterDoneMap = loadJson(CH_DONE_KEY, {});
     let customExt = loadJson(EXT_KEY, {});
     let openExt = loadJson(OPEN_KEY, {});
 
@@ -423,7 +459,7 @@
               title: day.finalCheck
                 ? `${day.schoolSubject} (${day.pass} — Final Quick Check)`
                 : `${day.schoolSubject} (${day.pass})`,
-              note: "Full school subject for today — open Chapters & Topics below to view or add PDF chapters."
+              note: "Full school subject for today — expand Chapters & Topics to check off each chapter."
             },
             {
               id: `${iso}-madrasa`,
@@ -493,22 +529,44 @@
           const extId = `${iso}-${entry.subject}`;
           const isOpen = Boolean(openExt[extId]);
           const chapters = getChaptersFor(entry.subject);
+          const chDoneCount = chapters.filter((_, idx) => Boolean(chapterDoneMap[`${iso}-${entry.subject}-${idx}`])).length;
 
           const toggleBtn = document.createElement("button");
           toggleBtn.type = "button";
           toggleBtn.className = "ext-toggle";
           toggleBtn.textContent = isOpen
-            ? `Hide Chapters & Topics (${chapters.length})`
-            : `Chapters & Topics Extension (${chapters.length})`;
+            ? `Hide Chapters & Topics (${chDoneCount}/${chapters.length} checked)`
+            : `Chapters & Topics (${chDoneCount}/${chapters.length} checked)`;
 
           const panel = document.createElement("div");
           panel.className = `ext-panel${isOpen ? " open" : ""}`;
 
           const listEl = document.createElement("ul");
-          listEl.className = "chapter-list";
-          chapters.forEach((ch) => {
+          listEl.className = "chapter-checklist";
+
+          chapters.forEach((ch, idx) => {
+            const chKey = `${iso}-${entry.subject}-${idx}`;
+            const isChDone = Boolean(chapterDoneMap[chKey]);
+
             const li = document.createElement("li");
-            li.textContent = ch;
+            const label = document.createElement("label");
+            label.className = `chapter-item${isChDone ? " ch-done" : ""}`;
+
+            const cb = document.createElement("input");
+            cb.type = "checkbox";
+            cb.checked = isChDone;
+            cb.addEventListener("change", () => {
+              chapterDoneMap = { ...chapterDoneMap, [chKey]: cb.checked };
+              saveJson(CH_DONE_KEY, chapterDoneMap);
+              render();
+            });
+
+            const span = document.createElement("span");
+            span.textContent = ch;
+
+            label.appendChild(cb);
+            label.appendChild(span);
+            li.appendChild(label);
             listEl.appendChild(li);
           });
 
@@ -517,7 +575,7 @@
 
           const input = document.createElement("input");
           input.type = "text";
-          input.placeholder = `Add chapter or PDF topic for ${entry.subject}...`;
+          input.placeholder = `Add chapter or topic for ${entry.subject}...`;
 
           const addBtn = document.createElement("button");
           addBtn.type = "button";
@@ -565,7 +623,12 @@
       const day = STUDY_DAYS[currentIndex];
       const iso = day.date;
       [ `${iso}-rest`, `${iso}-school`, `${iso}-madrasa` ].forEach((id) => delete doneMap[id]);
+      if (day.schoolSubject) {
+        const chapters = getChaptersFor(day.schoolSubject);
+        chapters.forEach((_, idx) => delete chapterDoneMap[`${iso}-${day.schoolSubject}-${idx}`]);
+      }
       saveJson(DONE_KEY, doneMap);
+      saveJson(CH_DONE_KEY, chapterDoneMap);
       render();
     });
 
