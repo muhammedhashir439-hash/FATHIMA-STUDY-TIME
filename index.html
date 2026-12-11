@@ -289,7 +289,7 @@
   <header>
     <div class="top-bar">
       <div>
-        <h1>Grade 1 PT2 Checklist · v13</h1>
+        <h1>Grade 1 PT2 Checklist · v14</h1>
         <div class="sub">Dec 11, 2026 – Jan 3, 2027 · 3 Full Passes · Malayalam Only</div>
       </div>
       <div class="controls">
@@ -306,10 +306,10 @@
     <section class="rules-box">
       <strong>Daily Study Checklist Rules:</strong>
       <ul>
-        <li><strong>One School Subject + One Madrasa Book Per Day:</strong> Simple daily checklist with no clock times.</li>
-        <li><strong>PT2 Portion Chapters &amp; Checkboxes:</strong> Expand <em>Chapters &amp; Topics</em> on any school subject card to check off each chapter/topic from the PT2 portion sheet or add extra notes.</li>
-        <li><strong>Alternating Madrasa Books:</strong> Switches cleanly day by day across Aqeedah, Lisan, Fiqh, and Duroos.</li>
-        <li><strong>Malayalam Only &amp; 3 Full Passes:</strong> Covers all subjects across 3 passes from Dec 11, 2026 to Jan 3, 2027, with full rest days on <strong>Dec 18</strong> and <strong>Jan 2</strong>.</li>
+        <li>One full school subject and one alternating Madrasa book per study day, with no clock times.</li>
+        <li>Expandable Chapters &amp; Topics extension inside each school subject card with individual chapter checkboxes.</li>
+        <li>Alternating Madrasa books across Lisan, Aqeedah, Fiqh, and Duroos.</li>
+        <li>Malayalam only (no Hindi) across 3 passes from Dec 11, 2026 to Jan 3, 2027, with rest days on Dec 18 and Jan 2.</li>
       </ul>
     </section>
   </main>
@@ -362,36 +362,36 @@
     };
 
     const STUDY_DAYS = [
-      { date: "2026-12-11", label: "Fri, Dec 11", pass: "Pass 1", schoolSubject: "ICT", madrasaBook: "Aqeedah Book" },
-      { date: "2026-12-12", label: "Sat, Dec 12", pass: "Pass 1", schoolSubject: "Arabic", madrasaBook: "Lisan Book" },
+      { date: "2026-12-11", label: "Fri, Dec 11", pass: "Pass 1", schoolSubject: "ICT", madrasaBook: "Lisan Book" },
+      { date: "2026-12-12", label: "Sat, Dec 12", pass: "Pass 1", schoolSubject: "Arabic", madrasaBook: "Aqeedah Book" },
       { date: "2026-12-13", label: "Sun, Dec 13", pass: "Pass 1", schoolSubject: "Islamic", madrasaBook: "Fiqh Book" },
       { date: "2026-12-14", label: "Mon, Dec 14", pass: "Pass 1", schoolSubject: "Malayalam", madrasaBook: "Duroos Book" },
-      { date: "2026-12-15", label: "Tue, Dec 15", pass: "Pass 1", schoolSubject: "Maths", madrasaBook: "Aqeedah Book" },
-      { date: "2026-12-16", label: "Wed, Dec 16", pass: "Pass 1", schoolSubject: "English", madrasaBook: "Lisan Book" },
+      { date: "2026-12-15", label: "Tue, Dec 15", pass: "Pass 1", schoolSubject: "Maths", madrasaBook: "Lisan Book" },
+      { date: "2026-12-16", label: "Wed, Dec 16", pass: "Pass 1", schoolSubject: "English", madrasaBook: "Aqeedah Book" },
       { date: "2026-12-17", label: "Thu, Dec 17", pass: "Pass 1", schoolSubject: "EVS", madrasaBook: "Fiqh Book" },
       { date: "2026-12-18", label: "Fri, Dec 18", pass: "Rest Day", rest: true },
       { date: "2026-12-19", label: "Sat, Dec 19", pass: "Pass 2", schoolSubject: "ICT", madrasaBook: "Duroos Book" },
-      { date: "2026-12-20", label: "Sun, Dec 20", pass: "Pass 2", schoolSubject: "Arabic", madrasaBook: "Aqeedah Book" },
-      { date: "2026-12-21", label: "Mon, Dec 21", pass: "Pass 2", schoolSubject: "Islamic", madrasaBook: "Lisan Book" },
+      { date: "2026-12-20", label: "Sun, Dec 20", pass: "Pass 2", schoolSubject: "Arabic", madrasaBook: "Lisan Book" },
+      { date: "2026-12-21", label: "Mon, Dec 21", pass: "Pass 2", schoolSubject: "Islamic", madrasaBook: "Aqeedah Book" },
       { date: "2026-12-22", label: "Tue, Dec 22", pass: "Pass 2", schoolSubject: "Malayalam", madrasaBook: "Fiqh Book" },
       { date: "2026-12-23", label: "Wed, Dec 23", pass: "Pass 2", schoolSubject: "Maths", madrasaBook: "Duroos Book" },
-      { date: "2026-12-24", label: "Thu, Dec 24", pass: "Pass 2", schoolSubject: "English", madrasaBook: "Aqeedah Book" },
-      { date: "2026-12-25", label: "Fri, Dec 25", pass: "Pass 2", schoolSubject: "EVS", madrasaBook: "Lisan Book" },
+      { date: "2026-12-24", label: "Thu, Dec 24", pass: "Pass 2", schoolSubject: "English", madrasaBook: "Lisan Book" },
+      { date: "2026-12-25", label: "Fri, Dec 25", pass: "Pass 2", schoolSubject: "EVS", madrasaBook: "Aqeedah Book" },
       { date: "2026-12-26", label: "Sat, Dec 26", pass: "Pass 3", schoolSubject: "ICT", madrasaBook: "Fiqh Book" },
       { date: "2026-12-27", label: "Sun, Dec 27", pass: "Pass 3", schoolSubject: "Arabic", madrasaBook: "Duroos Book" },
-      { date: "2026-12-28", label: "Mon, Dec 28", pass: "Pass 3", schoolSubject: "Islamic", madrasaBook: "Aqeedah Book" },
-      { date: "2026-12-29", label: "Tue, Dec 29", pass: "Pass 3", schoolSubject: "Malayalam", madrasaBook: "Lisan Book" },
+      { date: "2026-12-28", label: "Mon, Dec 28", pass: "Pass 3", schoolSubject: "Islamic", madrasaBook: "Lisan Book" },
+      { date: "2026-12-29", label: "Tue, Dec 29", pass: "Pass 3", schoolSubject: "Malayalam", madrasaBook: "Aqeedah Book" },
       { date: "2026-12-30", label: "Wed, Dec 30", pass: "Pass 3", schoolSubject: "Maths", madrasaBook: "Fiqh Book" },
       { date: "2026-12-31", label: "Thu, Dec 31", pass: "Pass 3", schoolSubject: "English", madrasaBook: "Duroos Book" },
-      { date: "2027-01-01", label: "Fri, Jan 1", pass: "Pass 3", schoolSubject: "EVS", madrasaBook: "Aqeedah Book" },
+      { date: "2027-01-01", label: "Fri, Jan 1", pass: "Pass 3", schoolSubject: "EVS", madrasaBook: "Lisan Book" },
       { date: "2027-01-02", label: "Sat, Jan 2", pass: "Rest Day", rest: true },
-      { date: "2027-01-03", label: "Sun, Jan 3", pass: "Pass 3", schoolSubject: "Malayalam", madrasaBook: "Lisan Book", finalCheck: true }
+      { date: "2027-01-03", label: "Sun, Jan 3", pass: "Pass 3", schoolSubject: "Malayalam", madrasaBook: "Aqeedah Book", finalCheck: true }
     ];
 
-    const DONE_KEY = "grade1_pt2_checklist_done_v13";
-    const CH_DONE_KEY = "grade1_pt2_chapter_done_v13";
-    const EXT_KEY = "grade1_pt2_chapters_ext_v13";
-    const OPEN_KEY = "grade1_pt2_ext_open_v13";
+    const DONE_KEY = "grade1_pt2_checklist_done_v14";
+    const CH_DONE_KEY = "grade1_pt2_chapter_done_v14";
+    const EXT_KEY = "grade1_pt2_chapters_ext_v14";
+    const OPEN_KEY = "grade1_pt2_ext_open_v14";
 
     const daySelect = document.getElementById("daySelect");
     const dayBanner = document.getElementById("dayBanner");
